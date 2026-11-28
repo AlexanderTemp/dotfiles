@@ -1,96 +1,96 @@
 # install/
 
-Scripts de bootstrap para una instalación limpia. **No es un paquete de stow**
-— nunca corras `stow install`, este directorio se ejecuta directo desde el
-repo y no debe symlinkearse a `$HOME`.
+Bootstrap scripts for a clean install. **This is not a stow package**
+— never run `stow install`; this directory runs straight from the repo and
+must not be symlinked into `$HOME`.
 
-- `install-arch.sh`: instala vía `pacman` (+ un puñado de instaladores curl)
-  todo lo que necesitan estos dotfiles en Arch/CachyOS — único sistema
-  soportado. También instala Bookokrat mediante Cargo y cli-chess mediante
-  `uv tool`. nvim, Flutter/Android Studio y adas-cli tienen pasos manuales.
+- `install-arch.sh`: installs via `pacman` (+ a few curl installers and AUR
+  packages) everything these dotfiles need on Arch/CachyOS — the only
+  supported system. It also installs Bookokrat through Cargo and cli-chess through
+  `uv tool`. nvim, Flutter/Android Studio and adas-cli have manual steps.
 
-Prerequisito de SSH: ver `README.md` de la raíz, sección Instalación.
+SSH prerequisite: see the root `README.md`, Installation section.
 
-Si algo falla, el script corta ahí mismo (`set -euo pipefail` + trap en
-`ERR`) con la línea exacta — es idempotente, así que solo hace falta
-resolver y volver a correrlo.
+If something fails, the script stops right there (`set -euo pipefail` + trap on
+`ERR`) with the exact line — it is idempotent, so just fix the issue and run it
+again.
 
-## Lectura y ajedrez
+## Reading and chess
 
-El bootstrap instala `bookokrat` con `cargo install bookokrat --locked` y sus dependencias nativas para PDF/DJVU. Después de aplicar `stow -R fish`, basta con:
+The bootstrap installs `bookokrat` with `cargo install bookokrat --locked` and its native PDF/DJVU dependencies. After applying `stow -R fish`:
 
 ```fish
 zen
-zen "ruta/mi libro.epub"
-zen "ruta/mi libro.epub" --zen-mode
+zen "path/my book.epub"
+zen "path/my book.epub" --zen-mode
 cli-chess
 ```
 
-`zen` es una función de Fish que pasa los argumentos al lector; no cambia las preferencias de Bookokrat. Para gráficos PDF/DJVU usa Kitty u otra terminal compatible. El historial de lectura, libros y anotaciones permanecen como datos locales.
+`zen` is a fish function that passes the arguments to the reader; it does not change Bookokrat's preferences. For PDF/DJVU graphics use kitty or another compatible terminal. Reading history, books and annotations stay as local data.
 
-`cli-chess` se instala para el usuario, sin `sudo pip` ni `--break-system-packages`. Mantenimiento:
+`cli-chess` is installed per user, without `sudo pip` or `--break-system-packages`. Maintenance:
 
 ```bash
 uv tool upgrade cli-chess
 uv tool uninstall cli-chess
 ```
 
-`cli-chess-tema` (paquete `scripts`) ajusta en `config.ini` las coordenadas, el material y el color de 24 bits.
+`cli-chess-tema` (`scripts` package) sets coordinates, material and 24-bit color in `config.ini`.
 
-El acceso a Lichess es opcional y se configura dentro del entorno local del usuario, sin guardar tokens en dotfiles.
+Lichess access is optional and configured in the user's local environment, without storing tokens in the dotfiles.
 
-## Flutter y Android Studio
+## Flutter and Android Studio
 
-Estado de referencia del equipo: Flutter 3.47.7 / Dart 3.13.5, Android Studio en `/opt/android-studio`, SDK Android en `~/Android/Sdk`. Los plugins del IDE son Flutter 97.0.0 y Dart 510.0.0. Son las versiones verificadas, no versiones que debas congelar en una instalación futura.
+Reference state of this machine: Flutter 3.47.7 / Dart 3.13.5, Android Studio in `/opt/android-studio`, Android SDK in `~/Android/Sdk`. IDE plugins are Flutter 97.0.0 and Dart 510.0.0. These are the verified versions, not versions to pin on a future install.
 
-El archivo `fish/.config/fish/conf.d/flutter.fish` conserva:
+`fish/.config/fish/conf.d/flutter.fish` keeps:
 
-- `FLUTTER_ROOT=$HOME/.local/share/flutter` y su `bin` en el PATH.
-- `ANDROID_HOME` y `ANDROID_SDK_ROOT` apuntando a `~/Android/Sdk`.
-- `platform-tools` y `cmdline-tools/latest/bin` en el PATH.
-- `CHROME_EXECUTABLE=/usr/bin/chromium` para Flutter web.
+- `FLUTTER_ROOT=$HOME/.local/share/flutter` and its `bin` in PATH.
+- `ANDROID_HOME` and `ANDROID_SDK_ROOT` pointing to `~/Android/Sdk`.
+- `platform-tools` and `cmdline-tools/latest/bin` in PATH.
+- `CHROME_EXECUTABLE=/usr/bin/chromium` for Flutter web.
 
-En una máquina nueva, después del bootstrap:
+On a new machine, after the bootstrap:
 
-1. Instala Flutter estable, por ejemplo con Git (solo si esa carpeta todavía no existe):
+1. Install stable Flutter, for example with Git (only if that folder does not exist yet):
 
    ```bash
    mkdir -p "$HOME/.local/share"
    git clone --depth 1 --branch stable https://github.com/flutter/flutter.git "$HOME/.local/share/flutter"
    ```
 
-2. Instala Android Studio desde su distribución oficial en `/opt/android-studio` y los plugins **Flutter** y **Dart** desde el IDE. Elige `~/.local/share/flutter` como Flutter SDK, sin añadir `/bin`.
-3. En SDK Manager instala Android SDK Platform, Build-Tools, Platform-Tools y **Android SDK Command-line Tools (latest)** en `~/Android/Sdk`. Añade Emulator y una imagen si vas a usar un dispositivo virtual.
-4. Aplica `stow -R fish`, abre una terminal nueva y enlaza Flutter con el SDK y el IDE:
+2. Install Android Studio from its official distribution into `/opt/android-studio`, and the **Flutter** and **Dart** plugins from the IDE. Pick `~/.local/share/flutter` as the Flutter SDK, without appending `/bin`.
+3. In SDK Manager install Android SDK Platform, Build-Tools, Platform-Tools and **Android SDK Command-line Tools (latest)** into `~/Android/Sdk`. Add Emulator and a system image when a virtual device is needed.
+4. Apply `stow -R fish`, open a new terminal and link Flutter with the SDK and the IDE:
 
    ```fish
    flutter config --android-studio-dir /opt/android-studio --android-sdk "$HOME/Android/Sdk"
-   flutter config --jdk-dir /ruta/a/un/jdk-compatible
+   flutter config --jdk-dir /path/to/a/compatible-jdk
    flutter doctor --android-licenses
    flutter doctor -v
    flutter devices
    ```
 
-   En este equipo se usa `~/.jdks/jbr-21.0.11`, ya instalado: JDK 21 permite trabajar también con proyectos Gradle anteriores al JDK 25 del Android Studio actual. La ruta y la versión deben existir y ser compatibles con el Gradle del proyecto; el bootstrap no instala ese JDK.
+   This machine uses `~/.jdks/jbr-21.0.11`, already installed: JDK 21 also works with Gradle projects older than the JDK 25 bundled with current Android Studio. The path and version must exist and be compatible with the project's Gradle; the bootstrap does not install that JDK.
 
-El instalador sí añade las dependencias de escritorio/web (`clang`, `cmake`, `ninja`, `gtk3`, `pkgconf`, Chromium). Aquí CMake y Ninja ya estaban instalados con `uv tool`; en una instalación limpia se usan los paquetes de Arch.
+The installer does add the desktop/web dependencies (`clang`, `cmake`, `ninja`, `gtk3`, `pkgconf`, Chromium). Here CMake and Ninja were already installed with `uv tool`; a clean install uses the Arch packages.
 
-Las preferencias personales del IDE, SDKs, emuladores, claves de firma y credenciales no se copian al repositorio. Verificación actual: `flutter doctor` sin incidencias y base Flutter compilada para Linux. Para un Android físico hay que activar depuración USB y autorizar el ordenador en el teléfono.
+Personal IDE preferences, SDKs, emulators, signing keys and credentials are not copied to the repository. Current verification: `flutter doctor` with no issues and the Flutter base compiled for Linux. A physical Android device needs USB debugging enabled and the computer authorized on the phone.
 
-## Herramientas detectadas en el historial
+## Tools found in the shell history
 
-Se revisaron nombres de comandos y frecuencia de uso, sin copiar el historial ni sus argumentos al repositorio:
+Command names and usage frequency were reviewed, without copying the history or its arguments into the repository:
 
-| Uso | Cómo se restaura |
+| Usage | How it is restored |
 |---|---|
-| `netstat` | paquete `net-tools` en el bootstrap |
-| `lsof` | paquete `lsof` en el bootstrap |
-| `qpdf` | paquete `qpdf` en el bootstrap |
-| `trivy` | paquete `trivy` en el bootstrap |
-| `ncdu` | paquete `ncdu` en el bootstrap (uso de disco interactivo) |
-| `ufw` | paquete `ufw`; reglas y activación manuales por equipo |
-| `adas-cli` | binario personal en `~/.local/bin/adas-cli`; reinstalar desde su distribución original y repetir su configuración/login |
+| `netstat` | `net-tools` package in the bootstrap |
+| `lsof` | `lsof` package in the bootstrap |
+| `qpdf` | `qpdf` package in the bootstrap |
+| `trivy` | `trivy` package in the bootstrap |
+| `ncdu` | `ncdu` package in the bootstrap (interactive disk usage) |
+| `ufw` | `ufw` package; rules and activation are manual per machine |
+| `adas-cli` | personal binary in `~/.local/bin/adas-cli`; reinstall from its original distribution and repeat its config/login |
 
-`adas-cli` aparece con frecuencia, pero no pertenece a un paquete de pacman y no se identificó un instalador de origen en los dotfiles. Su autocompletado ya se carga condicionalmente desde `~/.adas-cli/.adas-cli-completion-fish`. No copies `~/.adas-cli`: contiene credenciales y estado del servicio.
+`adas-cli` shows up often, but it is not a pacman package and no source installer was found in the dotfiles. Its completion already loads conditionally from `~/.adas-cli/.adas-cli-completion-fish`. Do not copy `~/.adas-cli`: it holds credentials and service state.
 
-La calculadora ya estaba cubierta: `rofi` + `rofi-calc`, script `calc-menu`, tema generado por Matugen y atajo `$mod+c` en sway.
+The calculator was already covered: `rofi` + `rofi-calc`, the `calc-menu` script, a Matugen-generated theme and the `$mod+c` shortcut in sway.

@@ -1,7 +1,7 @@
 if status is-interactive
     starship init fish | source
 
-    # brblack del tema se pierde sobre la terminal translúcida
+    # the theme brblack gets lost on the translucent terminal
     set -g fish_color_autosuggestion 9a98a8
 
     if type -q zoxide
@@ -13,13 +13,7 @@ if status is-interactive
     end
 end
 
-set -Ux fish_user_paths \
-    /opt/nvim/bin \
-    $HOME/.bun/bin \
-    $HOME/.dotnet \
-    $HOME/.dotnet/tools \
-    $HOME/.config/herd-lite/bin \
-    $fish_user_paths
+fish_add_path /opt/nvim/bin $HOME/.bun/bin $HOME/.dotnet $HOME/.dotnet/tools $HOME/.config/herd-lite/bin
 
 set -gx DOTNET_ROOT $HOME/.dotnet
 
@@ -28,7 +22,7 @@ set -gx BUN_INSTALL $HOME/.bun
 set -gx GOPATH $HOME/go
 fish_add_path $GOPATH/bin
 
-set -Ux PYENV_ROOT $HOME/.pyenv
+set -gx PYENV_ROOT $HOME/.pyenv
 fish_add_path $PYENV_ROOT/bin
 
 set -gx SDKMAN_DIR $HOME/.sdkman

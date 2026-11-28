@@ -1,0 +1,13 @@
+{
+  "clock": {
+    "calendar": {
+      "format": {
+        "months": "<span color='{{colors.primary.default.hex}}'><b>{}</b></span>",
+        "weekdays": "<span color='{{colors.on_surface.default.hex}}' fgalpha='50%'>{}</span>",
+        "days": "<span color='{{colors.on_surface.default.hex}}'>{}</span>",
+        "weekends": "<span color='{{colors.primary.default.hex}}'>{}</span>",
+        "today": "<span background='{{colors.primary.default.hex}}' color='#000000'><b>{}</b></span>"
+      }
+    }
+  }
+}

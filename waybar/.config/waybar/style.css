@@ -29,7 +29,7 @@ tooltip {
 #workspaces,
 .modules-center,
 #system,
-#custom-clock {
+#clock {
   background-color: alpha(@surface, 0.45);
   border-radius: 14px;
   margin: 0 4px 6px 4px;
@@ -55,11 +55,11 @@ tooltip {
   padding: 0;
 }
 
-#custom-clock {
+#clock {
   margin-right: 12px;
 }
 
-#custom-clock,
+#clock,
 #tray,
 #cpu,
 #memory,
@@ -109,7 +109,7 @@ tooltip {
   border-color: alpha(@error, 0.4);
 }
 
-#battery, #tray, #custom-clock, #cpu, #pulseaudio, #memory {
+#battery, #tray, #clock, #cpu, #pulseaudio, #memory {
   color: @primary;
 }
 
@@ -117,11 +117,13 @@ tooltip {
   font-size: 24px;
 }
 
-#custom-notifications.active {
+#custom-notifications.notification,
+#custom-notifications.none {
   color: @primary;
 }
 
-#custom-notifications.dnd {
+#custom-notifications.dnd-notification,
+#custom-notifications.dnd-none {
   color: #f44336;
 }
 

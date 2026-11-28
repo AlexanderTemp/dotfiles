@@ -34,7 +34,7 @@ fi
 echo
 (( ${#IDS[@]} == 0 )) && { echo -e "  ${AMARILLO}No hay contenedores${R}\n"; exit 0; }
 
-# nombre|estado|codigo_salida|imagen|puertos   (puertos: "ext>int,..." ; ext vacío = no publicado)
+# name|state|exit_code|image|ports   (ports: "ext>int,..." ; empty ext = not published)
 JQ='.[] |
 (.NetworkSettings.Ports // {}) as $p |
 ([ $p | to_entries[] | .key as $k | (.value // [])[] | select((.HostIp // "") | test(":") | not)
@@ -46,7 +46,7 @@ JQ='.[] |
   (($pub + $rest) | join(",")) ] | join("|")'
 mapfile -t FILAS < <(docker inspect "${IDS[@]}" | jq -r "$JQ" | sort)
 
-puertos() {  # "ext>int,..." -> una línea por puerto
+puertos() {  # "ext>int,..." -> one line per port
     local it ext int
     IFS=',' read -ra P <<<"$1"
     (( ${#P[@]} == 0 )) && { echo "${GRIS}-"; return; }
@@ -67,7 +67,7 @@ estado() {  # estado codigo
     esac
 }
 
-# ── anchos según el contenido ──
+# ── widths based on content ──
 WN=6; WE=14; WP=17
 for f in "${FILAS[@]}"; do
     IFS='|' read -r n _ _ _ p <<<"$f"

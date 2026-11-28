@@ -8,15 +8,10 @@ set $term kitty
 set $menu fuzzel
 set $browser firefox
 
-set $monitor_primary HDMI-A-1
-set $monitor_secondary DVI-D-1
-
-output $monitor_primary pos 0 0
-output $monitor_secondary pos -1366 0
+include ~/.config/sway/monitors.conf
 output * allow_tearing yes
+swaybg_command -
 output * max_render_time off
-
-workspace 9 output $monitor_secondary
 
 exec swayidle -w \
 	timeout 3000 'gtklock' \
@@ -39,10 +34,10 @@ default_border pixel 1
 default_floating_border pixel 1
 
 corner_radius 12
-smart_corner_radius enable
+smart_corner_radius disable
 
 blur enable
-blur_passes 2
+blur_passes 1
 blur_radius 5
 blur_noise 0.02
 blur_saturation 1.1
@@ -53,7 +48,7 @@ shadow_offset 0 6
 shadow_color #00000080
 shadow_inactive_color #00000050
 
-animation_duration_ms 150
+animation_duration_ms 250
 default_dim_inactive 0
 
 
@@ -61,7 +56,11 @@ layer_effects "waybar" {
     blur enable;
     blur_ignore_transparent enable;
 }
-layer_effects "notifications" {
+layer_effects "swaync-notification-window" {
+    blur enable;
+    blur_ignore_transparent enable;
+}
+layer_effects "swaync-control-center" {
     blur enable;
     blur_ignore_transparent enable;
 }
@@ -78,7 +77,8 @@ layer_effects "logout_dialog" {
     blur enable;
 }
 
-# Diálogos de abrir/guardar: GTK dibuja su propia sombra transparente y el blur la convierte en un borde borroso
+# Open/save dialogs: GTK draws its own transparent shadow and blur turns it into a fuzzy border
+for_window [app_id="wiremix"] floating enable, resize set 900 560, move position center
 for_window [app_id="xdg-desktop-portal-gtk"] floating enable, blur disable, shadows disable, resize set 960 640, move position center
 
 include ~/.config/sway/config.d/colors

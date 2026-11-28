@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Tipo de cambio oficial USD/BOB (Banco Central de Bolivia). Actualización 1 vez al día. 
-
-Página pública sin key ni SOAP -- solo HTML plano:
-  https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php
-
-"""
+"""Official USD/BOB exchange rate from the Central Bank of Bolivia (public HTML, once a day)."""
 import json
 import re
 import urllib.error
 import urllib.request
 
+from theme import colors
+
 URL = "https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php"
-HEADER, DIM = "#61afef", "#5c6370"
+C = colors()
+HEADER, DIM = C["primary"], C["on_surface"]
 
 def fetch():
     req = urllib.request.Request(URL, headers={"User-Agent": "dotfiles-bcbrate"})
@@ -22,13 +20,13 @@ def main():
     try:
         html = fetch()
     except (urllib.error.URLError, TimeoutError, OSError):
-        print(json.dumps({"text": "sin datos", "tooltip": "BCB no respondió", "class": "error"}))
+        print(json.dumps({"text": "no data", "tooltip": "BCB did not respond", "class": "error"}))
         return
 
     current_m = re.search(r'tco-public-value">Bs ([\d,]+)/\$us', html)
     vigencia_m = re.search(r"VIGENCIA:\s*([^<]+)", html)
     if not current_m:
-        print(json.dumps({"text": "sin datos", "tooltip": "No se pudo parsear BCB", "class": "error"}))
+        print(json.dumps({"text": "no data", "tooltip": "Could not parse BCB", "class": "error"}))
         return
 
     current = current_m.group(1)
@@ -55,8 +53,8 @@ def main():
     POR_FILA = 7
     col_w = max(len(c) for c in cortas + valores) + 2
 
-    header = f"<span font_weight='bold' foreground='{HEADER}'>USD/BOB oficial</span>"
-    sep = f"<span foreground='{DIM}'>{'─' * (col_w * POR_FILA)}</span>"
+    header = f"<span font_weight='bold' foreground='{HEADER}'>Official USD/BOB</span>"
+    sep = f"<span foreground='{DIM}' fgalpha='50%'>{'─' * (col_w * POR_FILA)}</span>"
 
     hist_lines = []
     for i in range(0, len(cortas), POR_FILA):
@@ -66,7 +64,7 @@ def main():
             hist_lines.append(sep)
         hist_lines.append("".join(f"{c:<{col_w}}" for c in chunk_c))
         hist_lines.append(f"<span foreground='{HEADER}'>{''.join(f'{v:<{col_w}}' for v in chunk_v)}</span>")
-    actual = f"<span foreground='{DIM}'>Vigente {vigencia}: Bs {current}/$us</span>"
+    actual = f"<span foreground='{DIM}' fgalpha='50%'>Valid {vigencia}: Bs {current}/$us</span>"
 
     tooltip_body = "\n".join([header, sep, *hist_lines, sep, actual])
     tooltip = f"<span font_family='FantasqueSansM Nerd Font Mono'>{tooltip_body}</span>"

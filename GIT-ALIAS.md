@@ -1,6 +1,6 @@
 # Git aliases
 
-Exportado de `~/.gitconfig` (`[alias]`). Este archivo es solo referencia — no vive dentro de ningún paquete de stow, no se symlinkea a ningún lado.
+Exported from `~/.gitconfig` (`[alias]`). This file is reference only — it is not part of any stow package and is not symlinked anywhere.
 
 ```gitconfig
 [alias]
@@ -23,7 +23,7 @@ Exportado de `~/.gitconfig` (`[alias]`). Este archivo es solo referencia — no 
 	apply = stash apply
 ```
 
-## Restaurar en una máquina nueva
+## Restore on a new machine
 
 ```bash
 git config --global alias.pod "pull origin develop"
@@ -45,4 +45,4 @@ git config --global alias.pop "stash pop"
 git config --global alias.apply "stash apply"
 ```
 
-O copia el bloque `[alias]` de arriba directo dentro de `~/.gitconfig`.
+Or copy the `[alias]` block above straight into `~/.gitconfig`.

@@ -44,7 +44,7 @@ if status is-interactive
         set -l host $argv[1]
         for port in $argv[2..]
             ssh -f -N -L $port:localhost:$port $host
-            and echo "Túnel: localhost:$port -> $host:$port"
+            and echo "Tunnel: localhost:$port -> $host:$port"
         end
     end
 
@@ -55,14 +55,14 @@ if status is-interactive
         end
         for port in $argv
             pkill -f "ssh.*-L $port:localhost:$port"
-            and echo "Túnel cerrado: $port"
-            or echo "No hay túnel en el puerto $port"
+            and echo "Tunnel closed: $port"
+            or echo "No tunnel on port $port"
         end
     end
 
     function lip
         pgrep -af "ssh.*-L [0-9]+:localhost:[0-9]+"
-        or echo "No hay túneles activos"
+        or echo "No active tunnels"
     end
     alias psmem10='ps auxf | sort -nr -k 4 | head -10'
 
@@ -141,7 +141,7 @@ if status is-interactive
         set input (realpath $argv[1])
 
         if not test -f "$input"
-            echo "Error: no existe el archivo '$input'"
+            echo "Error: file '$input' does not exist"
             return 1
         end
 
@@ -159,7 +159,7 @@ if status is-interactive
             -o "$output"
 
         if test $status -ne 0
-            echo "Error: Pandoc no pudo convertir el archivo."
+            echo "Error: Pandoc could not convert the file."
             rm -rf "$tmpdir"
             return 1
         end

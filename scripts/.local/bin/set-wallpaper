@@ -1,25 +1,10 @@
 #!/bin/bash
-WALLPAPER_DIR="$HOME/dotfiles/wallpapers"
+# matuwall hook: regenerates colors (matugen) and the wallpaper copies for gtklock and wlogout.
+wallpaper="$1"
+[ -f "$wallpaper" ] || exit 1
 
-mapfile -t wallpapers < <(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) -printf "%f\n" | sort)
+mkdir -p "$HOME/.config/fuzzel" "$HOME/.config/rofi" "$HOME/.cache/wallpaper"
+magick "$wallpaper" -resize 1920x1080^ -quality 92 "$HOME/.cache/wallpaper/current.jpg"
+magick "$wallpaper" -resize 1920x1080^ -blur 0x18 -quality 90 "$HOME/.cache/wallpaper/blur.jpg"
 
-if [ "${#wallpapers[@]}" -eq 0 ]; then
-    exit 0
-elif [ "${#wallpapers[@]}" -eq 1 ]; then
-    selected="${wallpapers[0]}"
-else
-    selected=$(printf '%s\n' "${wallpapers[@]}" | fuzzel --dmenu --prompt "Wallpaper: ")
-    [ -z "$selected" ] && exit 0
-fi
-
-mkdir -p "$HOME/.config/fuzzel" "$HOME/.config/rofi"
-
-echo "output * bg \"$WALLPAPER_DIR/$selected\" fill" > "$HOME/.config/sway/config.d/wallpaper"
-
-# Copias para gtklock (nítida) y wlogout (desenfocada)
-mkdir -p "$HOME/.cache/wallpaper"
-magick "$WALLPAPER_DIR/$selected" -resize 1920x1080^ -quality 92 "$HOME/.cache/wallpaper/current.jpg"
-magick "$WALLPAPER_DIR/$selected" -resize 1920x1080^ -blur 0x18 -quality 90 "$HOME/.cache/wallpaper/blur.jpg"
-
-matugen image "$WALLPAPER_DIR/$selected" --prefer saturation
-swaymsg output '*' bg "$WALLPAPER_DIR/$selected" fill 2>/dev/null || true
+matugen image "$wallpaper" --prefer saturation

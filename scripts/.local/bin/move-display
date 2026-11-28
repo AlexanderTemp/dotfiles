@@ -1,0 +1,11 @@
+#!/bin/bash
+# Moves the focused window between the primary display (set by waybar-primary) and the other one.
+primary=$(jq -r '.output // empty' "$HOME/.config/waybar/monitors.jsonc" 2>/dev/null)
+current=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')
+
+if [ "$current" = "$primary" ] || [ -z "$primary" ]; then
+    target=$(swaymsg -t get_outputs | jq -r --arg c "$current" '[.[] | select(.active and .name != $c)][0].name // empty')
+else
+    target=$primary
+fi
+[ -n "$target" ] && swaymsg "move container to output $target, focus output $target" >/dev/null

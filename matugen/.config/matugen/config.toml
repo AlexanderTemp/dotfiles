@@ -13,10 +13,15 @@ post_hook = "swaymsg reload"
 input_path = "~/.config/matugen/templates/fuzzel.ini"
 output_path = "~/.config/fuzzel/fuzzel.ini"
 
-[templates.mako]
-input_path = "~/.config/matugen/templates/mako.tpl"
-output_path = "~/.config/mako/colors"
-post_hook = "makoctl reload"
+[templates.swaync]
+input_path = "~/.config/matugen/templates/swaync.css"
+output_path = "~/.config/swaync/colors.css"
+post_hook = "swaync-client -rs"
+
+[templates.waybar_calendar]
+input_path = "~/.config/matugen/templates/waybar-calendar.jsonc"
+output_path = "~/.config/waybar/calendar.jsonc"
+post_hook = "pkill -SIGUSR2 -x waybar"
 
 [templates.rofi]
 input_path = "~/.config/matugen/templates/rofi-calc.rasi"

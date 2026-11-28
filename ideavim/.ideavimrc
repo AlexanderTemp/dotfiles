@@ -20,27 +20,27 @@ set quickscope
 " Guardado
 nnoremap <leader>fs :w<CR>
 
-" Splits (Ventanas) - Usando la sintaxis <Action>(...) que es la más robusta en IdeaVim
+" Splits (windows) - using the <Action>(...) syntax, the most robust one in IdeaVim
 map <leader>wj <Action>(SplitHorizontally)
 map <leader>wl <Action>(SplitVertically)
 map <leader>wc <Action>(CloseContent)
 
-" Navegación de ventanas
+" Window navigation
 nnoremap <C-h> <C-w>h
 nnoremap <C-j> <C-w>j
 nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
 
-" Scroll con cursor centrado
+" Scroll with centered cursor
 nnoremap <C-d> <C-d>zz
 nnoremap <C-u> <C-u>zz
 nnoremap <C-f> <C-f>zz
 nnoremap <C-b> <C-b>zz
 
-" Cerrar editor
+" Close editor
 map <leader>q <Action>(CloseEditor)
 
-" --- Navegación IDE ---
+" --- IDE navigation ---
 map <leader>ff <Action>(GotoFile)
 map <leader>jk <Action>(GotoFile)
 map <leader>fg <Action>(FindInPath)
@@ -53,8 +53,8 @@ map gr <Action>(FindUsages)
 
 " --- Otros ---
 
-" escape rápido
+" quick escape
 inoremap jk <Esc>
 
-" flash (misma tecla que en nvim: lua/plugins/flash.lua usa "zk", no <leader>f)
+" flash (same key as nvim: lua/plugins/flash.lua uses "zk", not <leader>f)
 map zk <Action>(flash.search)

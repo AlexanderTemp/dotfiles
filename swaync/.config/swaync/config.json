@@ -1,0 +1,31 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "control-center-margin-top": 10,
+  "control-center-margin-right": 12,
+  "control-center-width": 420,
+  "notification-window-width": 380,
+  "timeout": 5,
+  "timeout-critical": 0,
+  "notification-icon-size": 48,
+  "widgets": [
+    "title",
+    "dnd",
+    "mpris",
+    "notifications"
+  ],
+  "notification-visibility": {
+    "claude-code": {
+      "state": "ignored",
+      "app-name": "kitty",
+      "summary": "Claude Code"
+    }
+  },
+  "control-center-positionX": "right",
+  "notification-window-margin-top": 10,
+  "notification-window-margin-right": 12,
+  "transition-time": 250
+}

@@ -1,21 +1,11 @@
 #!/usr/bin/env python3
-"""Precios cripto con precisión completa (CoinGecko precision=full).
-
-100% nuestro, sin dependencia de un proyecto de terceros que pueda quedar
-sin mantener o romperse sin aviso. Pura stdlib (sin curl/jq) para no
-arriesgar mal-escapado del JSON de salida.
-
-Para ajustar: editar WATCHLIST de abajo -- (id_coingecko, decimales, label).
-Buscar el id de una moneda nueva:
-  curl -s "https://api.coingecko.com/api/v3/search?query=NOMBRE" | jq -r '.coins[0].id'
-
-BAR_COINS: qué labels de WATCHLIST se ven fijos en la barra. El resto del
-watchlist solo aparece en el tooltip al hacer hover (flecha + var. 24h%).
-"""
+"""CoinGecko crypto prices for waybar; WATCHLIST sets the coins and BAR_COINS the visible ones."""
 import json
 import urllib.error
 import urllib.request
 from datetime import datetime
+
+from theme import colors
 
 WATCHLIST = [
     ("bitcoin", 2, "BTC"),
@@ -26,8 +16,9 @@ WATCHLIST = [
 ]
 BAR_COINS = {"BTC", "XRP", "SUI"}
 
-UP, DOWN, FLAT = "#9ADE7B", "#FF8F8F", "#abb2bf"
-HEADER, DIM = "#61afef", "#5c6370"
+C = colors()
+UP, DOWN, FLAT = "#9ADE7B", C["error"], C["on_surface"]
+HEADER, DIM = C["primary"], C["on_surface"]
 
 def arrow_and_color(change):
     if change > 0:
@@ -50,7 +41,7 @@ def main():
     try:
         data = fetch()
     except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
-        print(json.dumps({"text": "sin datos", "tooltip": "CoinGecko no respondió", "class": "error"}))
+        print(json.dumps({"text": "no data", "tooltip": "CoinGecko did not respond", "class": "error"}))
         return
 
     bar_parts = []
@@ -76,9 +67,9 @@ def main():
 
     text = "   ".join(bar_parts)
 
-    sep = f"<span foreground='{DIM}'>{'─' * 30}</span>"
+    sep = f"<span foreground='{DIM}' fgalpha='50%'>{'─' * 30}</span>"
     header = f"<span font_weight='bold' foreground='{HEADER}'>coinwatch</span>"
-    updated = f"<span foreground='{DIM}'>Actualizado {datetime.now():%H:%M:%S}</span>"
+    updated = f"<span foreground='{DIM}' fgalpha='50%'>Updated {datetime.now():%H:%M:%S}</span>"
 
     tooltip_body = "\n".join([header, sep, *rows, sep, updated])
     tooltip = f"<span font_family='FantasqueSansM Nerd Font Mono'>{tooltip_body}</span>"

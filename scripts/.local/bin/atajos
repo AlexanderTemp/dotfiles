@@ -1,12 +1,12 @@
 #!/bin/bash
-# Lista buscable de atajos generada desde las tablas de SHORTCUTS.md y los alias de GIT-ALIAS.md.
+# Searchable shortcut list built from the SHORTCUTS.md tables and the GIT-ALIAS.md aliases.
 docs="$HOME/dotfiles"
 
 list() {
     awk '
         /^## / { sec = $2; next }
         /^\|---/ { next }
-        /^\| *(Comando|Atajo|Script) *\|/ { next }
+        /^\| *(Command|Shortcut|Script) *\|/ { next }
         /^\| / {
             gsub(/\\\|/, "\001")
             gsub(/`/, "")
@@ -20,7 +20,7 @@ list() {
 }
 
 if [ -t 1 ]; then
-    list | fzf --no-sort --prompt '󰌌 ' --header 'Atajos y comandos'
+    list | fzf --no-sort --prompt '󰌌 ' --header 'Shortcuts and commands'
 else
     list
 fi

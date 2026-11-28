@@ -1,134 +1,151 @@
 # Shortcuts
 
-Referencia de todos los atajos de teclado, alias y funciones configurados en este repo de dotfiles. No se symlinkea (ver `.stow-local-ignore`), pero el script `atajos` lee sus tablas para mostrar el menú buscable (`$mod+F1` en sway, o `atajos` en la terminal). Actualizar manualmente si cambian los configs.
+Reference for every keybinding, alias and function configured in this dotfiles repo. It is not symlinked (see `.stow-local-ignore`), but the `atajos` script reads its tables to build the searchable menu (`$mod+F1` in sway, or `atajos` in the terminal). Update it by hand when configs change.
 
 ## sway (`sway/.config/sway/config.d/keybinds`)
 
-`$mod` es **Super**. Direcciones: `h/j/k/l` o flechas.
+`$mod` is **Super**. Directions: `h/j/k/l` or arrow keys.
 
-| Atajo | Acción |
+| Shortcut | Action |
 |---|---|
-| `Super+F1` | este menú de atajos |
+| `Super+F1` | this shortcuts menu |
 | `Super+Return` | terminal (kitty) |
-| `Super+d` | lanzador de apps (fuzzel) |
-| `Super+x` | navegador (firefox) |
-| `Super+c` | calculadora (calc-menu) |
-| `Super+p` | historial del portapapeles |
-| `Super+o` | cambiar salida de audio |
-| `Super+Shift+q` | cerrar ventana |
-| `Super+Shift+c` | recargar config de sway |
-| `Super+Shift+e` | menú de apagado (wlogout) |
-| `Super+Shift+w` | cambiar fondo de pantalla |
-| `Super+h/j/k/l` | mover foco entre ventanas |
-| `Super+Shift+h/j/k/l` | mover ventana |
-| `Super+1..0` | ir al workspace 1..10 |
-| `Super+Shift+1..0` | mandar ventana al workspace 1..10 |
-| `Super+b` / `Super+v` | próxima ventana se abre al lado / debajo |
-| `Super+s` / `Super+w` / `Super+e` | layout apilado / pestañas / alternar split |
-| `Super+f` | pantalla completa |
-| `Super+Shift+Espacio` | alternar ventana flotante |
-| `Super+Espacio` | alternar foco entre flotantes y en mosaico |
-| `Super+a` | enfocar contenedor padre |
-| `Super+Shift+-` / `Super+-` | mandar al scratchpad / mostrar scratchpad |
-| `Super+r` | modo redimensionar (h/j/k/l, Enter o Esc para salir) |
-| `Super+arrastrar` | mover ventana flotante (clic der. redimensiona) |
-| `Print` | captura con flameshot |
-| `Shift+Print` | captura de región al portapapeles |
+| `Super+d` | app launcher / run programs (fuzzel) |
+| `Super+x` | browser (firefox) |
+| `Super+c` | calculator (calc-menu) |
+| `Super+p` | clipboard history / paste history (cliphist) |
+| `Super+o` | audio mixer: sound output, volume, speakers / headphones (wiremix) |
+| `Super+Shift+q` / `Alt+F4` | close / kill window |
+| `Super+Shift+c` | reload sway config |
+| `Super+Escape` | power menu: shutdown, reboot, logout, suspend (wlogout) |
+| `Super+l` | lock screen / lockscreen (gtklock) |
+| `Super+Shift+w` | change wallpaper / background image (matuwall picks, awww draws) |
+| `Super+Shift+m` | move window to the other screen / monitor (main ↔ secondary display) |
+| `Super+Shift+o` | set main screen / primary display, monitor layout and workspaces (monique) |
+| `Super+h/j/k` / arrows | move focus between windows (right only with `Super+→`) |
+| `Super+Shift+h/j/k/l` | move window |
+| `Super+1..0` | go to workspace 1..10 |
+| `Super+Shift+1..0` | send window to workspace 1..10 |
+| `Super+b` / `Super+v` | next window opens beside / below |
+| `Super+s` / `Super+w` / `Super+e` | stacked / tabbed layout / toggle split |
+| `Super+f` | maximize / restore window (hides the bar) |
+| `Super+Shift+f` | fullscreen |
+| `Super+Shift+Space` | toggle floating window |
+| `Super+Space` | toggle focus between floating and tiled |
+| `Super+a` | focus parent container |
+| `Super+Shift+-` / `Super+-` | send to scratchpad / show scratchpad |
+| `Super+r` | resize mode (h/j/k/l, Enter or Esc to exit) |
+| `Super+drag` | move floating window (right click resizes) |
+| `Print` | screenshot / capture a region with annotation (satty) |
+| `Super+n` | notification center / notifications panel (swaync) |
+| `Shift+Print` | screenshot / capture a region to clipboard |
 
-## fzf en fish (`fish/.config/fish/config.fish`)
+## waybar (`waybar/.config/waybar/config.jsonc`)
 
-| Atajo | Acción |
+| Shortcut | Action |
 |---|---|
-| `Ctrl+T` | buscar archivo y pegar su ruta en la línea actual |
-| `Ctrl+R` | buscar en todo el historial de comandos |
-| `Alt+C` | buscar carpeta y entrar en ella |
+| click on the bell | open notification center (swaync) |
+| right click on the bell | toggle do not disturb |
+| click on the volume | mute / unmute |
+| right click on the volume | audio mixer (wiremix) |
+| scroll over the clock | change calendar month |
+| right click on the clock | back to current month |
+| click on the crypto prices | open the coin on CoinGecko |
+
+## fzf in fish (`fish/.config/fish/config.fish`)
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+T` | find a file and paste its path into the current line |
+| `Ctrl+R` | search the whole command history |
+| `Alt+C` | find a directory and cd into it |
 
 ## fish (`fish/.config/fish/conf.d/aliases.fish`)
 
-| Comando | Equivale a | Descripción |
+| Command | Equivalent | Description |
 |---|---|---|
-| `g` | `git` | atajo corto |
-| `ga` | `git add .` | stage todo |
-| `gac <mensaje>` | `git add . && git commit -m "<mensaje>"` | stage + commit en un paso |
-| `claude`, `cl` | `claude` | abre Claude Code sin el diálogo de confianza de carpeta |
-| `d` | `docker` | atajo corto |
-| `x` | `exit` | salir de la shell |
+| `g` | `git` | short alias |
+| `ga` | `git add .` | stage everything |
+| `gac <message>` | `git add . && git commit -m "<message>"` | stage + commit in one step |
+| `claude`, `cl` | `claude` | opens Claude Code without the folder trust dialog |
+| `d` | `docker` | short alias |
+| `x` | `exit` | exit the shell |
 | `ii` | `npm install` | |
 | `dev` | `npm run dev` | |
-| `v`, `nv` | `nvim` | abrir editor |
-| `zen [archivo] [opciones]` | `bookokrat` | lector EPUB/PDF/DJVU; también funciona sin archivo para abrir la biblioteca |
-| `cli-chess` | `cli-chess` | ajedrez en terminal, instalado con `uv tool` |
-| `rgf` | `rg --files \| rg` | filtrar listado de archivos con ripgrep |
-| `ff` | `fzf --preview 'bat ...'` | buscador interactivo de archivos con vista previa del contenido |
-| `eff` | `nvim (ff)` | buscar archivo con fzf y abrirlo en nvim |
-| `open <archivo>` | `xdg-open` en segundo plano | abrir con la app predeterminada sin bloquear la terminal |
-| `fip <host> <puertos>` | `ssh -f -N -L p:localhost:p host` | túnel SSH: trae puertos del servidor a localhost |
-| `lip` | `pgrep -af "ssh.*-L"` | listar túneles SSH activos |
-| `dip <puertos>` | `pkill -f "ssh.*-L p:..."` | cerrar túneles SSH |
-| `..` / `...` / `....` | `cd ..` / `cd ../..` / `cd ../../..` | subir 1, 2 o 3 carpetas |
-| `atajos` | `fzf` sobre SHORTCUTS.md | buscar entre todos los atajos y comandos |
-| `ls`, `lf` | `eza --group-directories-first --icons --git` | listado normal (fallback nativo `ls` si no hay `eza`) |
-| `la` | `eza -lah --group-directories-first --icons --git` | listado detallado + ocultos (fallback `ls -lah --color=auto`) |
-| `ll` | `eza -lh --group-directories-first --icons --git` | listado detallado (fallback `ls -lh --color=auto`) |
-| `qw [n=10]` | `eza -lah --sort=modified --reverse --icons=always --color=always --git \| head -n $n` | últimos *n* archivos modificados (fallback `ls -laht --color=always \| head -n $n`) |
-| `dps` | `~/docker-ps-visual.sh` | contenedores corriendo, vista detallada |
-| `dpr` | `~/docker-ps-visual.sh -r` | resumen agrupado por estado |
-| `dpa` | `~/docker-ps-visual.sh -a` | incluye contenedores detenidos |
-| `dpar` | `~/docker-ps-visual.sh -a -r` | resumen + detenidos |
+| `v`, `nv` | `nvim` | open editor |
+| `zen [file] [options]` | `bookokrat` | EPUB/PDF/DJVU reader; without a file it opens the library |
+| `cli-chess` | `cli-chess` | terminal chess, installed with `uv tool` |
+| `rgf` | `rg --files \| rg` | filter the file list with ripgrep |
+| `ff` | `fzf --preview 'bat ...'` | interactive file finder with content preview |
+| `eff` | `nvim (ff)` | find a file with fzf and open it in nvim |
+| `open <file>` | `xdg-open` in background | open with the default app without blocking the terminal |
+| `fip <host> <ports>` | `ssh -f -N -L p:localhost:p host` | SSH tunnel: forward server ports to localhost |
+| `lip` | `pgrep -af "ssh.*-L"` | list active SSH tunnels |
+| `dip <ports>` | `pkill -f "ssh.*-L p:..."` | close SSH tunnels |
+| `..` / `...` / `....` | `cd ..` / `cd ../..` / `cd ../../..` | go up 1, 2 or 3 directories |
+| `atajos` | `fzf` over SHORTCUTS.md | search every shortcut and command |
+| `ls`, `lf` | `eza --group-directories-first --icons --git` | normal listing (falls back to native `ls` without `eza`) |
+| `la` | `eza -lah --group-directories-first --icons --git` | detailed listing + hidden (fallback `ls -lah --color=auto`) |
+| `ll` | `eza -lh --group-directories-first --icons --git` | detailed listing (fallback `ls -lh --color=auto`) |
+| `qw [n=10]` | `eza -lah --sort=modified --reverse --icons=always --color=always --git \| head -n $n` | last *n* modified files (fallback `ls -laht --color=always \| head -n $n`) |
+| `dps` | `~/docker-ps-visual.sh` | running containers, detailed view |
+| `dpr` | `~/docker-ps-visual.sh -r` | summary grouped by state |
+| `dpa` | `~/docker-ps-visual.sh -a` | includes stopped containers |
+| `dpar` | `~/docker-ps-visual.sh -a -r` | summary + stopped |
 | `t` | `tmux` | |
-| `tn <nombre>` | `tmux new -s <nombre>` | nueva sesión tmux con nombre |
-| `tw <nombre>` | `tmux new-window -n <nombre>` | nueva ventana tmux con nombre |
+| `tn <name>` | `tmux new -s <name>` | new named tmux session |
+| `tw <name>` | `tmux new-window -n <name>` | new named tmux window |
 
-`cd` está reemplazado por `zoxide init fish --cmd cd` (si `zoxide` está instalado): aprende directorios frecuentes y agrega `cdi` (selector interactivo fzf) y `cd -` mejorado. Si no hay `zoxide`, `cd` queda como el nativo de fish.
+`cd` is replaced by `zoxide init fish --cmd cd` (when `zoxide` is installed): it learns frequent directories and adds `cdi` (interactive fzf picker) and an improved `cd -`. Without `zoxide`, `cd` stays as fish's native one.
 
-`zen` vive en `fish/.config/fish/functions/zen.fish`: Fish lo carga automáticamente y pasa todos los argumentos a Bookokrat, incluidos nombres con espacios. Para abrir directamente un libro sin paneles: `zen "mi libro.epub" --zen-mode`. La ayuda del lector está en `zen --help` y en `?` dentro de la app; para PDF/DJVU conviene Kitty.
+`zen` lives in `fish/.config/fish/functions/zen.fish`: fish autoloads it and passes every argument to Bookokrat, including names with spaces. To open a book without panels: `zen "my book.epub" --zen-mode`. Reader help is in `zen --help` and `?` inside the app; kitty is recommended for PDF/DJVU.
 
-`mdpreview archivo.md` convierte un Markdown con Pandoc y abre la vista HTML en el navegador.
+`mdpreview file.md` converts Markdown with Pandoc and opens the HTML view in the browser.
 
 ## tmux (`tmux/.tmux.conf`)
 
-Prefix: **`Ctrl-a`** (el default `Ctrl-b` está deshabilitado).
+Prefix: **`Ctrl-a`** (the default `Ctrl-b` is disabled).
 
-| Atajo | Acción |
+| Shortcut | Action |
 |---|---|
-| `prefix r` | recargar config (con mensaje de confirmación) |
-| `prefix Ctrl-n` | pedir nombre y crear nueva sesión |
-| `prefix Ctrl-j` | popup fzf con lista de sesiones, cambiar a la elegida |
-| `prefix s` | split horizontal (en la carpeta del panel actual) |
-| `prefix c` | split vertical (en la carpeta del panel actual) |
-| `prefix v` | nueva ventana (en la carpeta del panel actual) |
+| `prefix r` | reload config (with confirmation message) |
+| `prefix Ctrl-n` | prompt for a name and create a new session |
+| `prefix Ctrl-j` | fzf popup with the session list, switch to the chosen one |
+| `prefix s` | horizontal split (in the current pane's directory) |
+| `prefix c` | vertical split (in the current pane's directory) |
+| `prefix v` | new window (in the current pane's directory) |
 | `prefix x` | copy-mode (vi) |
-| `y` / arrastrar mouse (en copy-mode) | copiar selección al portapapeles (`wl-copy`) |
-| `prefix h/j/k/l` | navegar entre panes (estilo vim) |
-| `prefix Alt-s` | tmux-resurrect: guardar snapshot "last" |
-| `prefix Alt-r` | tmux-resurrect: restaurar la última sesión guardada |
-| `prefix S` | guardar layout **con nombre** (`save-named.sh`) → `~/.tmux/resurrect/named/<nombre>.txt` |
-| `prefix L` | popup fzf para cargar un layout con nombre (`load-named.sh`) |
-| `prefix Espacio` | tmux-which-key: menú de acciones; `m` abre "My shortcuts" (definido en `tmux/.tmux/plugins/tmux-which-key/config.yaml`) |
-| `prefix p` | tmux-floax: mostrar/ocultar panel flotante |
-| `prefix P` | tmux-floax: menú del panel flotante (tamaño, pantalla completa, embeber) |
+| `y` / mouse drag (in copy-mode) | copy selection to clipboard (`wl-copy`) |
+| `prefix h/j/k/l` | navigate between panes (vim style) |
+| `prefix Alt-s` | tmux-resurrect: save "last" snapshot |
+| `prefix Alt-r` | tmux-resurrect: restore the last saved session |
+| `prefix S` | save a **named** layout (`save-named.sh`) → `~/.tmux/resurrect/named/<name>.txt` |
+| `prefix L` | fzf popup to load a named layout (`load-named.sh`) |
+| `prefix Space` | tmux-which-key: actions menu; `m` opens "My shortcuts" (defined in `tmux/.tmux/plugins/tmux-which-key/config.yaml`) |
+| `prefix p` | tmux-floax: show/hide floating pane |
+| `prefix P` | tmux-floax: floating pane menu (size, fullscreen, embed) |
 
-Plugins vendorizados en `tmux/.tmux/plugins/`: `tpm`, `tmux-sensible`, `vim-tmux-navigator`, `rose-pine`, `tmux-resurrect`, `tmux-which-key`, `tmux-floax`.
+Vendored plugins in `tmux/.tmux/plugins/`: `tpm`, `tmux-sensible`, `vim-tmux-navigator`, `rose-pine`, `tmux-resurrect`, `tmux-which-key`, `tmux-floax`.
 
 ## nvim (`nvim/.config/nvim/`)
 
-Base LazyVim. Leader: **`<Space>`**.
+LazyVim base. Leader: **`<Space>`**.
 
-| Atajo | Acción |
+| Shortcut | Action |
 |---|---|
-| `<leader>wj` | split horizontal |
-| `<leader>wl` | split vertical |
-| `<leader>wc` | cerrar ventana actual |
-| `<C-h>/<C-j>/<C-k>/<C-l>` | mover foco entre splits |
-| `<C-d>/<C-u>/<C-f>/<C-b>` | scroll centrado (`zz`) |
-| `<leader>q` | cerrar buffer (snacks.bufdelete) |
+| `<leader>wj` | horizontal split |
+| `<leader>wl` | vertical split |
+| `<leader>wc` | close current window |
+| `<C-h>/<C-j>/<C-k>/<C-l>` | move focus between splits |
+| `<C-d>/<C-u>/<C-f>/<C-b>` | centered scroll (`zz`) |
+| `<leader>q` | close buffer (snacks.bufdelete) |
 | `<leader>?` | which-key popup |
-| `zk` / `Zk` (n/x/o) | flash.jump / flash.treesitter (reemplaza `s`/`S` nativos) |
-| `<leader>n` | abrir Yazi (file manager) en archivo actual |
-| `<leader>cw` | abrir Yazi en cwd de nvim |
-| `<C-Up>` | toggle última sesión de Yazi |
+| `zk` / `Zk` (n/x/o) | flash.jump / flash.treesitter (replaces native `s`/`S`) |
+| `<leader>n` | open Yazi (file manager) at the current file |
+| `<leader>cw` | open Yazi in nvim's cwd |
+| `<C-Up>` | toggle last Yazi session |
 | `<leader>mdn` / `<leader>mds` | Markdown preview start/stop |
-| `<leader>jk` | Telescope find_files (con ocultos, excluye `.git`) |
+| `<leader>jk` | Telescope find_files (with hidden, excludes `.git`) |
 | `<leader>fg` | Telescope live_grep |
 | `<leader>fd` | Telescope diagnostics |
 | `<leader>ds` | LSP document symbols |
@@ -137,25 +154,25 @@ Base LazyVim. Leader: **`<Space>`**.
 | `<leader>fv` | Telescope help_tags |
 | `<leader>fp` | Telescope builtin picker list |
 
-Nota: `lua/custom/custom.lua` implementa "cowboy mode" — avisa si abusás de `h j k l + - e w b` sin count prefix. `lua/plugins/example.lua` está deshabilitado (`if true then return {} end`), no se carga.
+Note: `lua/custom/custom.lua` implements "cowboy mode" — it warns when `h j k l + - e w b` are spammed without a count prefix. `lua/plugins/example.lua` is disabled (`if true then return {} end`) and never loads.
 
 ## kitty (`kitty/.config/kitty/kitty.conf`)
 
-Sin keybindings custom — usa los defaults de kitty. Solo se tocaron settings visuales (`font_size`, `cursor_shape`, `background_opacity`, etc.) y `allow_remote_control yes` (habilita el socket que usa `toggle-kitty`).
+No custom keybindings — kitty defaults. Only visual settings were changed (`font_size`, `cursor_shape`, `background_opacity`, etc.) plus `allow_remote_control yes` (enables the socket used by `toggle-kitty`).
 
 ## ideavim (`ideavim/.ideavimrc`)
 
 Leader: **`<Space>`**.
 
-| Atajo | Acción |
+| Shortcut | Action |
 |---|---|
-| `<leader>w` | guardar |
-| `<leader>q` | salir |
+| `<leader>w` | save |
+| `<leader>q` | quit |
 | `jk` (insert) | `<Esc>` |
-| `<C-h>/<C-j>/<C-k>/<C-l>` | navegar splits |
-| `<leader>sv` | split vertical |
-| `<leader>sh` | split horizontal |
-| `<leader>su` | quitar split |
+| `<C-h>/<C-j>/<C-k>/<C-l>` | navigate splits |
+| `<leader>sv` | vertical split |
+| `<leader>sh` | horizontal split |
+| `<leader>su` | remove split |
 | `<leader>ff` | Goto File |
 | `<leader>fg` | Find in Path |
 | `<leader>rn` | Rename Element |
@@ -164,14 +181,18 @@ Leader: **`<Space>`**.
 | `gr` | Find Usages |
 | `<leader>f` | flash.search |
 
-Plugins: `surround`, `quickscope` (mappings default propios, no listados).
+Plugins: `surround`, `quickscope` (their own default mappings, not listed).
 
 ## scripts (`scripts/`)
 
-| Script | Uso |
+| Script | Usage |
 |---|---|
-| `docker-ps-visual.sh` | contenedores Docker en cajas ASCII coloreadas. `-a` incluye detenidos, `-r` modo resumen agrupado por estado. Invocado por los alias `dps`/`dpr`/`dpa`/`dpar` de fish. |
-| `atajos` | menú buscable con todas las tablas de este archivo y los alias de `GIT-ALIAS.md`. En terminal abre fzf; sin terminal imprime la lista (sway la pasa a fuzzel con `$mod+F1`). |
-| `calc-menu` | calculadora con resultado en vivo (rofi-calc, motor qalc): `2^10`, `20% de 150`, `5 km a millas`, `100 USD a EUR`. Enter copia el resultado al portapapeles. Bindeado a `$mod+c` en sway. |
-| `cliphist` (sway) | historial del portapapeles (texto e imágenes). `$mod+p` lo abre en fuzzel; Enter vuelve a copiar la entrada elegida. |
-| `toggle-kitty` | enfoca una instancia de kitty existente (vía socket `unix:/tmp/kitty-socket`) o lanza una nueva si no hay ninguna escuchando. Pensado para bindearse a un hotkey global del window manager (esa parte no vive en este repo). |
+| `docker-ps-visual.sh` | Docker containers in colored ASCII boxes. `-a` includes stopped ones, `-r` summary mode grouped by state. Used by the fish aliases `dps`/`dpr`/`dpa`/`dpar`. |
+| `atajos` | searchable menu with every table in this file and the aliases in `GIT-ALIAS.md`. In a terminal it opens fzf; otherwise it prints the list (sway pipes it to fuzzel with `$mod+F1`). |
+| `calc-menu` | live calculator (rofi-calc, qalc engine): `2^10`, `20% of 150`, `5 km to miles`, `100 USD to EUR`. Enter copies the result to the clipboard. Bound to `$mod+c` in sway. |
+| `maximize` | window alone on its own workspace, without waybar; repeat to send it back. `$mod+f`. |
+| `waybar-primary` | shows waybar only on the main screen / primary display (the one holding workspace 1 in Monique). Runs on every sway reload. |
+| `move-display` | moves the focused window to the other screen / monitor (main ↔ secondary), whatever its position. `$mod+Shift+m`. |
+| `set-wallpaper` | matuwall hook: regenerates colors (matugen) and the copies for gtklock and wlogout. |
+| `cliphist` (sway) | clipboard history (text and images). `$mod+p` opens it in fuzzel; Enter copies the chosen entry again. |
+| `toggle-kitty` | focuses an existing kitty instance (via socket `unix:/tmp/kitty-socket`) or launches a new one when none is listening. Meant to be bound to a global window manager hotkey (that part does not live in this repo). |

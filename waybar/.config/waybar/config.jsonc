@@ -1,5 +1,6 @@
 {
   "position": "bottom",
+  "include": ["~/.config/waybar/monitors.jsonc", "~/.config/waybar/calendar.jsonc"],
   "spacing": 0,
   "height": 0,
   "reload_style_on_change": true,
@@ -20,7 +21,7 @@
   "modules-right": [
     "custom/bcbrate",
     "group/system",
-    "custom/clock"
+    "clock"
   ],
   "group/system": {
     "orientation": "horizontal",
@@ -38,11 +39,23 @@
     ]
   },
   "custom/notifications": {
-    "exec": "~/.config/waybar/scripts/mako_dnd.sh",
+    "exec": "swaync-client -swb",
     "return-type": "json",
-    "interval": 5,
-    "on-click": "makoctl mode -t do-not-disturb",
-    "tooltip": true
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󰂚",
+      "none": "󰂞",
+      "dnd-notification": "󰂛",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "󰂚",
+      "inhibited-none": "󰂞",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰂛"
+    },
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true,
+    "tooltip": false
   },
   "custom/claudebar": {
     "exec": "claudebar --tooltip-font 'FantasqueSansM Nerd Font Mono'",
@@ -102,14 +115,21 @@
     "format": "V {volume}%",
     "format-muted": "V Muted",
     "on-click": "pamixer -t",
-    "on-click-right": "pavucontrol",
+    "on-click-right": "kitty --class wiremix -e wiremix",
     "tooltip": false
   },
-  "custom/clock": {
-    "exec": "~/.config/waybar/scripts/clock_tooltip.py",
-    "return-type": "json",
-    "interval": 30,
-    "tooltip": true
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<span size='large'>{calendar}</span>",
+    "calendar": {
+      "mode": "month",
+      "on-scroll": 1
+    },
+    "actions": {
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down",
+      "on-click-right": "shift_reset"
+    }
   },
   "custom/coinwatch": {
     "exec": "~/.config/waybar/scripts/coinwatch.py",

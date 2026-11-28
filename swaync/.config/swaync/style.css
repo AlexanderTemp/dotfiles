@@ -1,0 +1,6 @@
+@import url("file:///etc/xdg/swaync/style.css");
+@import url("colors.css");
+
+* {
+  font-family: "FantasqueSansM Nerd Font Mono";
+}

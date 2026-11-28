@@ -1,0 +1,40 @@
+[general]
+directory = "~/dotfiles/wallpapers"
+backend = "awww"
+
+[backend.awww]
+args = ["--transition-type", "grow", "--transition-duration", "1.2", "--transition-fps", "60"]
+
+[window]
+preview = true
+position = "bottom"
+background = "none"
+edge_margin = 60
+
+[input]
+mouse = true
+
+[animation]
+navigation_ms = 320
+zoom_percent = 8
+
+[grid]
+columns = 5
+carousel = true
+edge = "fade"
+spacing = 24
+radius = 16
+shadow_width = 24
+ring_width = 3
+
+[thumbnail]
+width = 360
+height = 203
+
+[colors]
+ring = "#bece80ff"
+shadow = "#000000aa"
+tile = "#13140dcc"
+
+[hooks]
+on_apply = ["set-wallpaper {path}"]

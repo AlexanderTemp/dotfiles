@@ -1,3 +1,3 @@
-function zen --wraps bookokrat --description 'Leer con Bookokrat'
+function zen --wraps bookokrat --description 'Read with Bookokrat'
     bookokrat $argv
 end

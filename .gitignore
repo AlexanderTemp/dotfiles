@@ -7,10 +7,12 @@ fish/.config/fish/fish_history
 
 tmux/.tmux/resurrect/
 
-mako/.config/mako/colors
+swaync/.config/swaync/colors.css
 matugen/.config/matugen/colors.css
 sway/.config/sway/config.d/colors
-sway/.config/sway/config.d/wallpaper
+sway/.config/sway/monitors.conf
+waybar/.config/waybar/monitors.jsonc
+waybar/.config/waybar/calendar.jsonc
 
 kitty/.config/kitty/current-theme.conf
 kitty/.config/kitty/past-current-theme.conf
@@ -28,3 +30,8 @@ __pycache__/
 
 *.key
 *.pem
+
+wallpapers/*
+!wallpapers/.gitkeep
+!wallpapers/higuruma-jujutsu-kaisen.png
+!wallpapers/jeep-montana-vivo.jpeg

@@ -4,7 +4,7 @@ set -euo pipefail
 config="$HOME/.config/cli-chess/config.ini"
 
 if [ ! -f "$config" ]; then
-    echo "aviso: abrir cli-chess una vez y volver a correr el script" >&2
+    echo "warning: open cli-chess once and run this script again" >&2
     exit 0
 fi
 
@@ -14,4 +14,4 @@ sed -i \
     -e 's/^terminal_color_depth = .*/terminal_color_depth = DEPTH_24_BIT/' \
     "$config"
 
-echo "opciones de cli-chess aplicadas"
+echo "cli-chess options applied"
