@@ -1,5 +1,4 @@
 #!/bin/bash
-# Restricts waybar to the primary display: the one assigned workspace 1 in monitors.conf (Monique).
 conf="$HOME/.config/sway/monitors.conf"
 out="$HOME/.config/waybar/monitors.jsonc"
 
@@ -8,13 +7,16 @@ primary=$(swaymsg -t get_outputs | jq -r --arg id "$id" \
     '.[] | select(.active and ($id != "") and (.name == $id or "\(.make) \(.model) \(.serial)" == $id or "\(.make) \(.model)" == $id)) | .name' | head -1)
 
 if [ -n "$primary" ]; then
+    swaymsg -t get_workspaces | jq -r --arg p "$primary" '.[] | select(.output != $p and (.name | test("^[0-9]+$"))) | "\(.name) \(.output)"' |
+        while read -r ws output; do
+            swaymsg -t get_workspaces | jq -e --arg o "$output" 'any(.name == $o)' >/dev/null ||
+                swaymsg "rename workspace \"$ws\" to \"$output\"" >/dev/null
+        done
     new=$(printf '{ "output": "%s" }' "$primary")
 else
     new='{}'
 fi
-# Reload waybar only when the primary display changed.
 [ "$(cat "$out" 2>/dev/null)" = "$new" ] && exit 0
 echo "$new" >"$out"
-# A signal while waybar is starting kills it; at login it already reads the new file.
 [ "$(ps -o etimes= -C waybar | sort -n | head -1)" -ge 3 ] 2>/dev/null && pkill -SIGUSR2 -x waybar
 exit 0
