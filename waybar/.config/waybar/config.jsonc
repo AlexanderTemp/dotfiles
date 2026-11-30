@@ -5,6 +5,7 @@
   "height": 0,
   "reload_style_on_change": true,
   "layer": "top",
+  "ipc": true,
   "custom/separator": {
     "format": ":",
     "interval": "once",

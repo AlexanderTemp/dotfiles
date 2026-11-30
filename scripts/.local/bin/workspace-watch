@@ -1,0 +1,31 @@
+#!/bin/bash
+sync() {
+    waybar-primary
+    primary=$(jq -r '.output // empty' "$HOME/.config/waybar/monitors.jsonc" 2>/dev/null)
+    [ -n "$primary" ] || return
+    empty=$(swaymsg -t get_tree | jq -c '[.. | objects | select(.type == "workspace" and (.name | startswith("max-")) and (.nodes + .floating_nodes | length) == 0) | .name]')
+    swaymsg -t get_workspaces | jq -e --argjson e "$empty" 'any(.[]; .focused and (.name | IN($e[])))' >/dev/null &&
+        swaymsg "workspace back_and_forth" >/dev/null
+    workspaces=$(swaymsg -t get_workspaces)
+    swaymsg -t get_marks | jq -r '.[] | select(startswith("max:"))' |
+        while read -r mark; do
+            w="max-${mark##*:}"
+            if ! jq -e --arg w "$w" 'any(.[]; .name == $w)' <<<"$workspaces" >/dev/null; then
+                swaymsg "[con_mark=\"^$mark\$\"] unmark $mark" >/dev/null
+            elif ! jq -e 'any(.[]; .focused and (.name | startswith("max-")))' <<<"$workspaces" >/dev/null; then
+                swaymsg "workspace \"$w\"" >/dev/null
+            fi
+        done
+    workspaces=$(swaymsg -t get_workspaces)
+    jq -r --arg p "$primary" '.[] | select(.output != $p and (.name | test("^[0-9]+$"))) | "\(.name) \(.output)"' <<<"$workspaces" |
+        while read -r ws output; do
+            jq -e --arg o "$output" 'any(.[]; .name == $o)' <<<"$workspaces" >/dev/null ||
+                swaymsg "rename workspace \"$ws\" to \"$output\"" >/dev/null
+        done
+    mode=dock
+    jq -e --arg p "$primary" 'any(.[]; .visible and .output == $p and (.name | startswith("max-")))' <<<"$workspaces" >/dev/null &&
+        mode=invisible
+    swaymsg "bar main mode $mode" >/dev/null
+}
+sync
+stdbuf -oL swaymsg -t subscribe -m '["workspace","output","window"]' | while read -r _; do sync; done

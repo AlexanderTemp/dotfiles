@@ -1,17 +1,18 @@
 #!/bin/bash
-# Moves the focused window alone to its own workspace and hides waybar; running it again sends it back.
-read -r id mark < <(swaymsg -t get_tree | jq -r '.. | select(.focused? == true and .pid != null) | "\(.id) \(first(.marks[]? | select(startswith("max:"))) // "")"')
-[ -n "$id" ] || exit 0
+ws=$(swaymsg -t get_workspaces | jq -r '.[] | select(.focused) | .name')
 
-if [ -n "$mark" ]; then
+if [[ $ws == max-* ]]; then
+    mark=$(swaymsg -t get_marks | jq -r --arg s ":${ws#max-}" '.[] | select(startswith("max:") and endswith($s))' | head -1)
+    if [ -z "$mark" ]; then
+        swaymsg "workspace back_and_forth" >/dev/null
+        exit 0
+    fi
     origin=${mark#max:}
     origin=${origin%:*}
-    swaymsg "[con_id=$id] unmark $mark, move container to workspace $origin; workspace $origin" >/dev/null
-    swaymsg -t get_marks | jq -e 'any(.[]; startswith("max:"))' >/dev/null || pkill -SIGUSR1 -x waybar
+    swaymsg "[workspace=\"^$ws\$\"] move container to workspace \"$origin\"; workspace \"$origin\"; [con_mark=\"^$mark\$\"] unmark $mark" >/dev/null
     exit 0
 fi
 
-ws=$(swaymsg -t get_workspaces | jq -r '.[] | select(.focused) | .name')
-# SIGUSR1 toggles waybar visibility: only hide it for the first maximized window.
-swaymsg -t get_marks | jq -e 'any(.[]; startswith("max:"))' >/dev/null || pkill -SIGUSR1 -x waybar
+id=$(swaymsg -t get_tree | jq -r '.. | select(.focused? == true and .pid != null) | .id')
+[ -n "$id" ] || exit 0
 swaymsg "[con_id=$id] mark --add max:$ws:$id, move container to workspace max-$id; workspace max-$id" >/dev/null

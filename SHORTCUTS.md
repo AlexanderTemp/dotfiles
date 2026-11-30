@@ -191,7 +191,8 @@ Plugins: `surround`, `quickscope` (their own default mappings, not listed).
 | `atajos` | searchable menu with every table in this file and the aliases in `GIT-ALIAS.md`. In a terminal it opens fzf; otherwise it prints the list (sway pipes it to fuzzel with `$mod+F1`). |
 | `calc-menu` | live calculator (rofi-calc, qalc engine): `2^10`, `20% of 150`, `5 km to miles`, `100 USD to EUR`. Enter copies the result to the clipboard. Bound to `$mod+c` in sway. |
 | `maximize` | window alone on its own workspace, without waybar; repeat to send it back. `$mod+f`. |
-| `waybar-primary` | shows waybar only on the main screen / primary display (the one holding workspace 1 in Monique). Runs on every sway reload. |
+| `waybar-primary` | shows waybar only on the main screen / primary display (the one holding workspace 1 in Monique). Run by `workspace-watch` on every workspace or display change. |
+| `workspace-watch` | started by sway: on every workspace or display change it names secondary-display workspaces after their display (no number) and hides waybar while a `max-` workspace is shown on the primary display. |
 | `move-display` | moves the focused window to the other screen / monitor (main ↔ secondary), whatever its position. `$mod+Shift+m`. |
 | `set-wallpaper` | matuwall hook: regenerates colors (matugen) and the copies for gtklock and wlogout. |
 | `cliphist` (sway) | clipboard history (text and images). `$mod+p` opens it in fuzzel; Enter copies the chosen entry again. |

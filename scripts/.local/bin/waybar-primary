@@ -7,11 +7,6 @@ primary=$(swaymsg -t get_outputs | jq -r --arg id "$id" \
     '.[] | select(.active and ($id != "") and (.name == $id or "\(.make) \(.model) \(.serial)" == $id or "\(.make) \(.model)" == $id)) | .name' | head -1)
 
 if [ -n "$primary" ]; then
-    swaymsg -t get_workspaces | jq -r --arg p "$primary" '.[] | select(.output != $p and (.name | test("^[0-9]+$"))) | "\(.name) \(.output)"' |
-        while read -r ws output; do
-            swaymsg -t get_workspaces | jq -e --arg o "$output" 'any(.name == $o)' >/dev/null ||
-                swaymsg "rename workspace \"$ws\" to \"$output\"" >/dev/null
-        done
     new=$(printf '{ "output": "%s" }' "$primary")
 else
     new='{}'
