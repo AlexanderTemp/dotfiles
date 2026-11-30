@@ -18,7 +18,7 @@ Reference for every keybinding, alias and function configured in this dotfiles r
 | `Super+Shift+q` / `Alt+F4` | close / kill window |
 | `Super+Shift+c` | reload sway config |
 | `Super+Escape` | power menu: shutdown, reboot, logout, suspend (wlogout) |
-| `Super+l` | lock screen / lockscreen (gtklock) |
+| `Super+i` | lock screen / lockscreen (gtklock) |
 | `Super+Shift+w` | change wallpaper / background image (matuwall picks, awww draws) |
 | `Super+Shift+m` | move window to the other screen / monitor (main ↔ secondary display) |
 | `Super+Shift+o` | set main screen / primary display, monitor layout and workspaces (monique) |

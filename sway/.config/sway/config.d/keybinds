@@ -16,7 +16,7 @@
 
     bindsym $mod+Escape exec wlogout -p layer-shell
 
-    bindsym $mod+l exec gtklock
+    bindsym $mod+i exec gtklock
 
     bindsym $mod+Shift+w exec 'pkill -SIGUSR1 -x waybar; matuwall; pkill -SIGUSR1 -x waybar'
 
@@ -25,6 +25,7 @@
     bindsym $mod+$left focus left
     bindsym $mod+$down focus down
     bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
     bindsym $mod+Left focus left
     bindsym $mod+Down focus down
     bindsym $mod+Up focus up
