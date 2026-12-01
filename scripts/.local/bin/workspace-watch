@@ -9,12 +9,8 @@ sync() {
     workspaces=$(swaymsg -t get_workspaces)
     swaymsg -t get_marks | jq -r '.[] | select(startswith("max:"))' |
         while read -r mark; do
-            w="max-${mark##*:}"
-            if ! jq -e --arg w "$w" 'any(.[]; .name == $w)' <<<"$workspaces" >/dev/null; then
+            jq -e --arg w "max-${mark##*:}" 'any(.[]; .name == $w)' <<<"$workspaces" >/dev/null ||
                 swaymsg "[con_mark=\"^$mark\$\"] unmark $mark" >/dev/null
-            elif ! jq -e 'any(.[]; .focused and (.name | startswith("max-")))' <<<"$workspaces" >/dev/null; then
-                swaymsg "workspace \"$w\"" >/dev/null
-            fi
         done
     workspaces=$(swaymsg -t get_workspaces)
     jq -r --arg p "$primary" '.[] | select(.output != $p and (.name | test("^[0-9]+$"))) | "\(.name) \(.output)"' <<<"$workspaces" |

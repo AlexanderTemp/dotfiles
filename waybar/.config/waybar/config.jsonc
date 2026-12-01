@@ -103,13 +103,6 @@
     "tooltip": true,
     "tooltip-format": "{capacity}% - {time}"
   },
-  "network": {
-    "format-wifi": "wifi {bandwidthDownBits}",
-    "format-ethernet": "enth {bandwidthDownBits}",
-    "format-disconnected": "no network",
-    "interval": 5,
-    "tooltip": false
-  },
   "pulseaudio": {
     "scroll-step": 5,
     "max-volume": 150,

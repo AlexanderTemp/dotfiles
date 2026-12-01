@@ -57,7 +57,7 @@ pacman_install fish starship zoxide fzf atuin ripgrep fd tmux
 
 pacman_install net-tools lsof qpdf trivy ufw ncdu
 
-pacman_install chromium clang cmake ninja gtk3 fontconfig pkgconf
+pacman_install firefox chromium clang cmake ninja gtk3 fontconfig pkgconf
 
 pacman_install uv
 if ! uv tool list 2>/dev/null | grep -q '^cli-chess '; then
@@ -75,7 +75,7 @@ else
     log "harlequin is already installed"
 fi
 
-pacman_install swayfx waybar wmenu swayidle gtklock brightnessctl grim playerctl wlogout pamixer matugen swaync wl-clipboard cliphist slurp xdg-desktop-portal-wlr xdg-desktop-portal-gtk
+pacman_install swayfx waybar swayidle gtklock brightnessctl grim playerctl wlogout pamixer matugen swaync wl-clipboard cliphist slurp xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 
 pacman_install satty wiremix
 pacman_install lazygit git-delta alacritty
@@ -152,12 +152,6 @@ else
 fi
 
 pacman_install kitty
-if [ -d "$HOME/.local/kitty.app" ]; then
-    log "Removing the old kitty install from the official installer (~/.local/kitty.app)"
-    rm -rf "$HOME/.local/kitty.app"
-    rm -f "$HOME/.local/bin/kitty" "$HOME/.local/bin/kitten"
-    rm -f "$HOME/.local/share/applications/kitty.desktop" "$HOME/.local/share/applications/kitty-open.desktop"
-fi
 mkdir -p "$HOME/.config"
 echo 'kitty.desktop' > "$HOME/.config/xdg-terminals.list"
 
@@ -240,6 +234,7 @@ check "cli-chess" 'cli-chess --version'
 check "harlequin" 'harlequin --version'
 check "luciole" 'command -v luciole'
 check "Brave" 'command -v brave'
+check "Firefox" 'command -v firefox'
 check "Chromium" 'command -v chromium'
 check "CMake" 'cmake --version'
 check "Ninja" 'ninja --version'

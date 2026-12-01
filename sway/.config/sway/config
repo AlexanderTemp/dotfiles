@@ -14,9 +14,9 @@ swaybg_command -
 output * max_render_time off
 
 exec swayidle -w \
-	timeout 3000 'gtklock' \
+	timeout 3000 'gtklock -d' \
 	timeout 6000 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-	before-sleep 'gtklock'
+	before-sleep 'gtklock -d'
 
 input type:keyboard {
 	xkb_layout "es"
@@ -77,8 +77,8 @@ layer_effects "logout_dialog" {
     blur enable;
 }
 
-# Open/save dialogs: GTK draws its own transparent shadow and blur turns it into a fuzzy border
 for_window [app_id="wiremix"] floating enable, resize set 900 560, move position center
+# Open/save dialogs: GTK draws its own transparent shadow and blur turns it into a fuzzy border
 for_window [app_id="xdg-desktop-portal-gtk"] floating enable, blur disable, shadows disable, resize set 960 640, move position center
 
 include ~/.config/sway/config.d/*
