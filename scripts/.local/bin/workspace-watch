@@ -28,4 +28,9 @@ sync() {
     swaymsg "bar main mode $mode" >/dev/null
 }
 sync
-stdbuf -oL swaymsg -t subscribe -m '["workspace","output","window"]' | while read -r _; do sync; done
+stdbuf -oL swaymsg -t subscribe -m '["workspace","output","window"]' |
+    jq --unbuffered -c 'select(.container == null or (.change | IN("title", "focus", "urgent") | not))' |
+    while read -r _; do
+        while read -r -t 0.05 _; do :; done
+        sync
+    done

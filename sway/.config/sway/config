@@ -81,10 +81,5 @@ layer_effects "logout_dialog" {
 for_window [app_id="wiremix"] floating enable, resize set 900 560, move position center
 for_window [app_id="xdg-desktop-portal-gtk"] floating enable, blur disable, shadows disable, resize set 960 640, move position center
 
-include ~/.config/sway/config.d/colors
 include ~/.config/sway/config.d/*
 include /etc/sway/config.d/*
-
-client.focused #ffffff66 $primary #000000 #ffffff66 #ffffff66
-client.focused_inactive #ffffff10 $surface $primary #ffffff10 #ffffff10
-client.unfocused #ffffff10 $surface $primary #ffffff10 #ffffff10

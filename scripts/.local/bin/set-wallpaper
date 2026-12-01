@@ -4,7 +4,8 @@ wallpaper="$1"
 [ -f "$wallpaper" ] || exit 1
 
 mkdir -p "$HOME/.config/fuzzel" "$HOME/.config/rofi" "$HOME/.cache/wallpaper"
-magick "$wallpaper" -resize 1920x1080^ -quality 92 "$HOME/.cache/wallpaper/current.jpg"
-magick "$wallpaper" -resize 1920x1080^ -blur 0x18 -quality 90 "$HOME/.cache/wallpaper/blur.jpg"
-
 matugen image "$wallpaper" --prefer saturation
+swaymsg "$(paste -sd';' "$HOME/.config/sway/config.d/colors")" >/dev/null
+
+magick "$wallpaper" -resize 1920x1080^ -quality 92 -write "$HOME/.cache/wallpaper/current.jpg" \
+    -scale 25% -blur 0x4.5 -resize 400% -quality 90 "$HOME/.cache/wallpaper/blur.jpg"

@@ -19,7 +19,7 @@
 
     bindsym $mod+i exec gtklock
 
-    bindsym $mod+Shift+w exec 'pkill -SIGUSR1 -x waybar; matuwall; pkill -SIGUSR1 -x waybar'
+    bindsym $mod+Shift+w exec 'pkill -x matuwall || { pkill -SIGUSR1 -x waybar; matuwall; pkill -SIGUSR1 -x waybar; }'
 
     bindsym $mod+Shift+o exec monique
 
