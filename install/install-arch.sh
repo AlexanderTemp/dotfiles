@@ -244,7 +244,7 @@ if [ "$any_check_failed" -eq 1 ]; then
 fi
 
 log "Linking dotfiles with stow"
-STOW_PACKAGES=(fish nvim kitty alacritty starship tmux ideavim scripts sway waybar matuwall swaync wlogout matugen gtklock environment git lazygit)
+STOW_PACKAGES=(fish nvim kitty alacritty starship tmux ideavim scripts sway waybar matuwall swaync wlogout matugen gtklock environment git lazygit claude)
 cd "$(dirname "$0")/.."
 for pkg in "${STOW_PACKAGES[@]}"; do
     while IFS= read -r -d '' src; do
@@ -261,6 +261,7 @@ log "Done. MANUAL steps left (this script does not do them):"
 cat <<'EOF'
   - nvim (manual tarball, see README.md > "Commands")
   - claude (interactive OAuth login, first time): claude
+  - claude skills (needs node from nvm): npx -y skills add emilkowalski/skills -g -a claude-code -s '*' -y
   - opencode (provider login, first time): opencode auth login
   - codex (login, first time): codex login
   - atuin (import the existing fish history, once): atuin import fish

@@ -59,8 +59,11 @@ dotfiles/
 ├── environment/ -> ~/.config/environment.d
 ├── git/         -> ~/.gitconfig, ~/.git-hooks
 ├── lazygit/     -> ~/.config/lazygit
+├── claude/      -> ~/.claude/CLAUDE.md, ~/.claude/settings.json
 └── scripts/     -> ~/docker-ps-visual.sh, ~/.local/bin/*
 ```
+
+`claude/` only tracks `CLAUDE.md` (global rules) and `settings.json` (plugins, marketplaces, theme); plugins such as ponytail auto-install on first launch from `enabledPlugins` + `extraKnownMarketplaces`. Third-party skills are not vendored: install them with `npx -y skills add emilkowalski/skills -g -a claude-code -s '*' -y`. Everything else under `~/.claude` (credentials, `projects/`, history, cache, `skills/synced/`) is machine-local and gitignored by whitelist. Never commit `autoMode` or other work-specific settings: the repo is public.
 
 `wallpapers/` and `install/` are not stow packages: the first is referenced by direct path, the second holds one-time bootstrap scripts (see above). `wallpapers/` only tracks `higuruma-jujutsu-kaisen.png` and `jeep-montana-vivo.jpeg`; everything else is ignored. Wallpaper: matuwall + awww (`$mod+Shift+w`). Displays: monique (`$mod+Shift+o`), set it up after installing: see [MONIQUE.md](MONIQUE.md).
 

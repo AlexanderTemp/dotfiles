@@ -35,3 +35,11 @@ wallpapers/*
 !wallpapers/.gitkeep
 !wallpapers/higuruma-jujutsu-kaisen.png
 !wallpapers/jeep-montana-vivo.jpeg
+
+claude/.claude/*
+!claude/.claude/CLAUDE.md
+!claude/.claude/settings.json
+.credentials.json
+*.local.json
+.env
+.env.*
