@@ -61,7 +61,7 @@ dotfiles/
 └── scripts/     -> ~/docker-ps-visual.sh, ~/.local/bin/*
 ```
 
-`wallpapers/` and `install/` are not stow packages: the first is referenced by direct path, the second holds one-time bootstrap scripts (see above). `wallpapers/` only tracks `higuruma-jujutsu-kaisen.png` and `jeep-montana-vivo.jpeg`; everything else is ignored. Wallpaper: matuwall + awww (`$mod+Shift+w`). Displays: monique (`$mod+Shift+o`).
+`wallpapers/` and `install/` are not stow packages: the first is referenced by direct path, the second holds one-time bootstrap scripts (see above). `wallpapers/` only tracks `higuruma-jujutsu-kaisen.png` and `jeep-montana-vivo.jpeg`; everything else is ignored. Wallpaper: matuwall + awww (`$mod+Shift+w`). Displays: monique (`$mod+Shift+o`), set it up after installing: see [MONIQUE.md](MONIQUE.md).
 
 `fuzzel/` and `rofi/` are not packages either: they have no source of their own, matugen fully writes `~/.config/fuzzel/fuzzel.ini` and `~/.config/rofi/calc.rasi` (along with `sway/config.d/colors`, `swaync/colors.css`, `waybar/calendar.jsonc` and `matugen/colors.css`). rofi is only used for the calculator (`$mod+c`); the launcher is fuzzel. The sway/swaync/matugen color files are in `.gitignore` on purpose — they change with every wallpaper, so tracking them caused conflicts on every `git pull`.
 

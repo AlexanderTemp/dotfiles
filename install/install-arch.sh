@@ -263,4 +263,5 @@ cat <<'EOF'
 
   - initial theme (sway/swaync/waybar/fuzzel/rofi): inside sway, Super+Shift+w (matuwall) and pick a wallpaper
   - initial theme (kitty): kitty +kitten themes kanagawabones
+  - monitors + workspaces (main screen, waybar): inside sway, Super+Shift+o (monique), see MONIQUE.md
 EOF

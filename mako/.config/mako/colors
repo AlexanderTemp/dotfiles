@@ -1,0 +1,10 @@
+text-color=#e0e3e8
+border-color=#ffffff33
+progress-color=over #96ccf8
+
+[urgency=low]
+border-color=#ffffff1a
+
+[urgency=critical]
+border-color=#ffb4ab
+text-color=#ffb4ab
