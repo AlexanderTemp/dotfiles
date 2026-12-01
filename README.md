@@ -58,6 +58,7 @@ dotfiles/
 ├── ideavim/     -> ~/.ideavimrc
 ├── environment/ -> ~/.config/environment.d
 ├── git/         -> ~/.gitconfig, ~/.git-hooks
+├── lazygit/     -> ~/.config/lazygit
 └── scripts/     -> ~/docker-ps-visual.sh, ~/.local/bin/*
 ```
 
@@ -79,12 +80,16 @@ The full list (with the reason for each package) lives in [`install/install-arch
 | [nvm.fish](https://github.com/jorgebucaran/nvm.fish) | Node version manager, fisher plugin |
 | [rustup](https://rustup.rs/) + [eza](https://github.com/eza-community/eza) | eza comes from `cargo install`, not pacman |
 | [Bookokrat](https://github.com/bugzmanov/bookokrat) | EPUB/PDF/DJVU reader, installed with Cargo; short `zen` command in fish |
+| [atuin](https://atuin.sh/) | shell history with context, replaces the fzf `Ctrl+R` in fish; local only (no sync unless `atuin login`) |
+| [Harlequin](https://harlequin.sh/) | SQL IDE for the terminal (instead of DBeaver), installed with `uv tool install 'harlequin[postgres,mysql]'`; DuckDB and SQLite are built in |
 | [cli-chess](https://github.com/trevorbayless/cli-chess) | terminal chess, installed in an isolated environment with `uv tool install cli-chess` |
 | Flutter + Android Studio | manual SDK/IDE install; fish paths and restore steps in [`install/README.md`](install/README.md) |
 | [.NET SDK](https://dotnet.microsoft.com/) / [bun](https://bun.sh/) | manual — `$DOTNET_ROOT`/`$BUN_INSTALL` are already in `config.fish` for when they get installed |
 | [opencode](https://opencode.ai/) | coding agent, official installer in `~/.opencode/bin` (manual login: `opencode auth login`) |
 | [claudebar](https://github.com/mryll/claudebar) | Claude plan usage in waybar, built from source |
+| [luciole](https://aur.archlinux.org/packages/luciole-git) / [Brave](https://brave.com/) | Wayland file manager (alternative to yazi) and secondary browser (`Super+g`), from the AUR (`aur_install`) |
 | [matuwall](https://github.com/naurissteins/Matuwall) / [monique](https://github.com/ToRvaLDz/monique) | wallpaper carousel and display configurator, from the AUR (`aur_install`) |
+| [delta](https://github.com/dandavison/delta) | pager for `git diff`/`git log` and lazygit diffs; `.gitconfig` falls back to `less` when it is not installed |
 | coinwatch (`waybar/scripts/coinwatch.py`) | crypto prices in waybar, own script |
 | [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect) | vendored in `tmux/.tmux/plugins/`, not via TPM |
 

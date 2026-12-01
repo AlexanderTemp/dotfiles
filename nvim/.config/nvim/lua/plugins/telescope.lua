@@ -39,7 +39,6 @@ return {
               "rg",
               "--files",
               "--hidden",
-              "--no-ignore",
               "-g",
               "!.git",
               "-g",

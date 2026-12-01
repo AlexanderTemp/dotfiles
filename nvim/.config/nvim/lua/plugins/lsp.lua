@@ -7,10 +7,10 @@ return {
         "prettier",
         "eslint_d",
         "tailwindcss-language-server",
-        "typescript-language-server",
         "vtsls",
         "css-lsp",
         "lua-language-server",
+        "shellcheck",
       })
     end,
   },
@@ -18,6 +18,18 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
+      diagnostics = {
+        virtual_text = {
+          source = false,
+          format = function(diagnostic)
+            local origin = diagnostic.source
+            if diagnostic.code then
+              origin = (origin and origin .. ": " or "") .. diagnostic.code
+            end
+            return origin and ("%s (%s)"):format(diagnostic.message, origin) or diagnostic.message
+          end,
+        },
+      },
       inlay_hints = {
         enabled = false,
       },
@@ -86,18 +98,11 @@ return {
 
         cssls = {},
 
-        tailwindcss = {
-          root_dir = function(...)
-            return require("lspconfig.util").root_pattern(
-              "tailwind.config.js",
-              "tailwind.config.ts",
-              "package.json",
-              ".git"
-            )(...)
-          end,
-        },
+        tailwindcss = {},
 
         html = {},
+
+        bashls = {},
 
         yamlls = {
           settings = {

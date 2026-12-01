@@ -9,6 +9,7 @@
     bindsym $mod+F1 exec atajos | fuzzel --dmenu --width 120 --lines 20 --prompt '󰌌 ' --placeholder 'Search shortcut or command'
 
     bindsym $mod+x exec $browser
+    bindsym $mod+g exec brave
 
     floating_modifier $mod normal
 

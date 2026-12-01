@@ -11,6 +11,10 @@ if status is-interactive
     if type -q fzf
         fzf --fish | source
     end
+
+    if type -q atuin
+        atuin init fish --disable-up-arrow | source
+    end
 end
 
 fish_add_path /opt/nvim/bin $HOME/.bun/bin $HOME/.dotnet $HOME/.dotnet/tools $HOME/.config/herd-lite/bin
