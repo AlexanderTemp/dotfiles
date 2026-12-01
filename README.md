@@ -80,6 +80,8 @@ The full list (with the reason for each package) lives in [`install/install-arch
 | [nvm.fish](https://github.com/jorgebucaran/nvm.fish) | Node version manager, fisher plugin |
 | [rustup](https://rustup.rs/) + [eza](https://github.com/eza-community/eza) | eza comes from `cargo install`, not pacman |
 | [Bookokrat](https://github.com/bugzmanov/bookokrat) | EPUB/PDF/DJVU reader, installed with Cargo; short `zen` command in fish |
+| [atuin](https://atuin.sh/) | shell history with context, replaces the fzf `Ctrl+R` in fish; local only (no sync unless `atuin login`) |
+| [Harlequin](https://harlequin.sh/) | SQL IDE for the terminal (instead of DBeaver), installed with `uv tool install 'harlequin[postgres,mysql]'`; DuckDB and SQLite are built in |
 | [cli-chess](https://github.com/trevorbayless/cli-chess) | terminal chess, installed in an isolated environment with `uv tool install cli-chess` |
 | Flutter + Android Studio | manual SDK/IDE install; fish paths and restore steps in [`install/README.md`](install/README.md) |
 | [.NET SDK](https://dotnet.microsoft.com/) / [bun](https://bun.sh/) | manual — `$DOTNET_ROOT`/`$BUN_INSTALL` are already in `config.fish` for when they get installed |

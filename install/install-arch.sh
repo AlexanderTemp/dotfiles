@@ -53,7 +53,7 @@ pacman_install git curl wget stow base-devel zip unzip pandoc xdg-utils hwinfo b
 
 if pacman -Si paru &>/dev/null; then pacman_install paru; else aur_install paru-bin; fi
 
-pacman_install fish starship zoxide fzf ripgrep fd tmux
+pacman_install fish starship zoxide fzf atuin ripgrep fd tmux
 
 pacman_install net-tools lsof qpdf trivy ufw ncdu
 
@@ -67,6 +67,13 @@ else
     log "cli-chess is already installed"
 fi
 "$(dirname "$0")/../scripts/.local/bin/cli-chess-tema" || true
+
+if ! uv tool list 2>/dev/null | grep -q '^harlequin '; then
+    log "uv tool install harlequin[postgres,mysql]"
+    uv tool install --force 'harlequin[postgres,mysql]'
+else
+    log "harlequin is already installed"
+fi
 
 pacman_install swayfx waybar wmenu swayidle gtklock brightnessctl grim playerctl wlogout pamixer matugen swaync wl-clipboard cliphist slurp xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 
@@ -232,10 +239,12 @@ check "satty" 'command -v satty'
 check "wiremix" 'command -v wiremix'
 check "matuwall" 'command -v matuwall'
 check "monique" 'command -v monique'
+check "atuin" 'command -v atuin'
 check "delta" 'command -v delta'
 check "cliphist" 'command -v cliphist'
 check "bookokrat (zen)" 'command -v bookokrat'
 check "cli-chess" 'cli-chess --version'
+check "harlequin" 'harlequin --version'
 check "luciole" 'command -v luciole'
 check "Brave" 'command -v brave'
 check "Chromium" 'command -v chromium'
@@ -266,6 +275,7 @@ cat <<'EOF'
   - claude (interactive OAuth login, first time): claude
   - opencode (provider login, first time): opencode auth login
   - codex (login, first time): codex login
+  - atuin (import the existing fish history, once): atuin import fish
   - Flutter + Android Studio and adas-cli: see install/README.md
 
   - initial theme (sway/swaync/waybar/fuzzel/rofi): inside sway, Super+Shift+w (matuwall) and pick a wallpaper

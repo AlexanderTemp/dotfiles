@@ -58,7 +58,7 @@ Reference for every keybinding, alias and function configured in this dotfiles r
 | Shortcut | Action |
 |---|---|
 | `Ctrl+T` | find a file and paste its path into the current line |
-| `Ctrl+R` | search the whole command history |
+| `Ctrl+R` | search the whole command history (atuin: full-screen, with directory, duration and exit status; `Tab` edits, `Enter` runs) |
 | `Alt+C` | find a directory and cd into it |
 
 ## fish (`fish/.config/fish/conf.d/aliases.fish`)
