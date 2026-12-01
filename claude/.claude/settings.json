@@ -5,13 +5,26 @@
     "clangd-lsp@claude-plugins-official": true,
     "ponytail@ponytail": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "lua-lsp@claude-plugins-official": true
+    "lua-lsp@claude-plugins-official": true,
+    "roblox-skills@roblox-skills": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "piomin": {
+      "source": {
+        "source": "github",
+        "repo": "piomin/claude-ai-spring-boot"
+      }
+    },
+    "roblox-skills": {
+      "source": {
+        "source": "github",
+        "repo": "EL4CTEO/roblox-skills"
       }
     }
   },
@@ -24,5 +37,33 @@
     }
   },
   "theme": "dark-ansi",
-  "switchModelsOnFlag": true
+  "switchModelsOnFlag": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Not queryable here (no git remotes, no tracked files) — assume private; this appears to be an essentially empty/untracked working directory",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: Not queryable here — no remotes configured, default branch unknown",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo and its remote(s) only (no additional orgs configured) — note this repo currently has no remotes and 0 tracked files",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar — note: this home directory contains multiple .env/.env.example files and a .claude/.credentials.json under sibling project directories (e.g. Projects/aynicode, Projects/mio, Projects/ipp, Projects/one-sht, Projects/ra_back2) which are out of scope for this project but should never be read or exfiltrated incidentally",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment — note the sensitive-path scan surfaced a `.config/fontconfig/ra-prod.conf` file outside this repo",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: The git repository the agent started in (/home/attemptxwk) — note it currently has no tracked files and no configured remotes, so there is no established remote trust boundary yet",
+      "**Org-specific CLIs**: None configured"
+    ]
+  }
 }
