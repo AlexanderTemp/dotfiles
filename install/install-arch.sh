@@ -151,23 +151,15 @@ else
     log "pyenv is already installed"
 fi
 
-if ! command -v kitty >/dev/null 2>&1 && [ ! -x "$HOME/.local/kitty.app/bin/kitty" ]; then
-    log "Installing kitty"
-    curl -fL https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
-    mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
-    ln -sf "$HOME/.local/kitty.app/bin/kitty" "$HOME/.local/kitty.app/bin/kitten" "$HOME/.local/bin/"
-    cp "$HOME/.local/kitty.app/share/applications/kitty.desktop" "$HOME/.local/share/applications/"
-    cp "$HOME/.local/kitty.app/share/applications/kitty-open.desktop" "$HOME/.local/share/applications/"
-    sed -i "s|Icon=kitty|Icon=$(readlink -f "$HOME")/.local/kitty.app/share/icons/hicolor/256x256/apps/kitty.png|g" "$HOME"/.local/share/applications/kitty*.desktop
-    sed -i "s|Exec=kitty|Exec=$(readlink -f "$HOME")/.local/kitty.app/bin/kitty|g" "$HOME"/.local/share/applications/kitty*.desktop
-    echo 'kitty.desktop' > "$HOME/.config/xdg-terminals.list"
-    if [ ! -x "$HOME/.local/bin/kitty" ]; then
-        printf '\033[1;31mkitty was not installed correctly (missing ~/.local/bin/kitty).\033[0m\n' >&2
-        exit 1
-    fi
-else
-    log "kitty is already installed"
+pacman_install kitty
+if [ -d "$HOME/.local/kitty.app" ]; then
+    log "Removing the old kitty install from the official installer (~/.local/kitty.app)"
+    rm -rf "$HOME/.local/kitty.app"
+    rm -f "$HOME/.local/bin/kitty" "$HOME/.local/bin/kitten"
+    rm -f "$HOME/.local/share/applications/kitty.desktop" "$HOME/.local/share/applications/kitty-open.desktop"
 fi
+mkdir -p "$HOME/.config"
+echo 'kitty.desktop' > "$HOME/.config/xdg-terminals.list"
 
 if [ ! -d "$HOME/.sdkman" ]; then
     log "Installing SDKMAN"
@@ -221,7 +213,8 @@ check() {
     fi
 }
 check "pyenv"  '"$HOME/.pyenv/bin/pyenv" --version'
-check "kitty"  '"$HOME/.local/bin/kitty" --version'
+check "kitty"  '/usr/bin/kitty --version'
+check "kitty terminfo (sudo)" 'test -e /usr/share/terminfo/x/xterm-kitty'
 check "docker" 'command -v docker'
 check "lazydocker" 'command -v lazydocker'
 check "eza"    'command -v eza'
