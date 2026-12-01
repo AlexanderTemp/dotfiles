@@ -51,6 +51,8 @@ fi
 
 pacman_install git curl wget stow base-devel zip unzip pandoc xdg-utils hwinfo btop python
 
+if pacman -Si paru &>/dev/null; then pacman_install paru; else aur_install paru-bin; fi
+
 pacman_install fish starship zoxide fzf ripgrep fd tmux
 
 pacman_install net-tools lsof qpdf trivy ufw ncdu
@@ -69,7 +71,7 @@ fi
 pacman_install swayfx waybar wmenu swayidle gtklock brightnessctl grim playerctl wlogout pamixer matugen swaync wl-clipboard cliphist slurp xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 
 pacman_install satty wiremix
-pacman_install lazygit alacritty
+pacman_install lazygit git-delta alacritty
 pacman_install udisks2 udiskie
 
 pacman_install fuzzel
@@ -97,6 +99,8 @@ if ! groups "$USER" | grep -qw docker; then
 else
     log "$USER is already in the docker group"
 fi
+
+aur_install luciole-git brave-bin
 
 pacman_install yazi ffmpeg 7zip jq poppler resvg imagemagick chafa
 
@@ -228,9 +232,12 @@ check "satty" 'command -v satty'
 check "wiremix" 'command -v wiremix'
 check "matuwall" 'command -v matuwall'
 check "monique" 'command -v monique'
+check "delta" 'command -v delta'
 check "cliphist" 'command -v cliphist'
 check "bookokrat (zen)" 'command -v bookokrat'
 check "cli-chess" 'cli-chess --version'
+check "luciole" 'command -v luciole'
+check "Brave" 'command -v brave'
 check "Chromium" 'command -v chromium'
 check "CMake" 'cmake --version'
 check "Ninja" 'ninja --version'
@@ -240,7 +247,7 @@ if [ "$any_check_failed" -eq 1 ]; then
 fi
 
 log "Linking dotfiles with stow"
-STOW_PACKAGES=(fish nvim kitty alacritty starship tmux ideavim scripts sway waybar matuwall swaync wlogout matugen gtklock environment git)
+STOW_PACKAGES=(fish nvim kitty alacritty starship tmux ideavim scripts sway waybar matuwall swaync wlogout matugen gtklock environment git lazygit)
 cd "$(dirname "$0")/.."
 for pkg in "${STOW_PACKAGES[@]}"; do
     while IFS= read -r -d '' src; do

@@ -29,6 +29,11 @@ if status is-interactive
         and nvim $file $argv
     end
 
+    function cpwd --description 'Copy the current directory to the clipboard'
+        printf '%s' $PWD | wl-copy
+        echo "Copied: $PWD"
+    end
+
     function open
         for f in $argv
             xdg-open $f >/dev/null 2>&1 &

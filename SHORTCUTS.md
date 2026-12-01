@@ -12,6 +12,7 @@ Reference for every keybinding, alias and function configured in this dotfiles r
 | `Super+Return` | terminal (kitty) |
 | `Super+d` | app launcher / run programs (fuzzel) |
 | `Super+x` | browser (firefox) |
+| `Super+g` | browser (brave) |
 | `Super+c` | calculator (calc-menu) |
 | `Super+p` | clipboard history / paste history (cliphist) |
 | `Super+o` | audio mixer: sound output, volume, speakers / headphones (wiremix) |
@@ -64,6 +65,7 @@ Reference for every keybinding, alias and function configured in this dotfiles r
 
 | Command | Equivalent | Description |
 |---|---|---|
+| `cpwd` | `printf $PWD \| wl-copy` | copy the current directory to the clipboard |
 | `g` | `git` | short alias |
 | `ga` | `git add .` | stage everything |
 | `gac <message>` | `git add . && git commit -m "<message>"` | stage + commit in one step |
@@ -139,13 +141,25 @@ LazyVim base. Leader: **`<Space>`**.
 | `<C-h>/<C-j>/<C-k>/<C-l>` | move focus between splits |
 | `<C-d>/<C-u>/<C-f>/<C-b>` | centered scroll (`zz`) |
 | `<leader>q` | close buffer (snacks.bufdelete) |
+| `x` | delete char without touching the clipboard |
+| `<leader>p` / `<leader>P` | paste the last `y` yank after / before (ignores deletes) |
+| `<leader>Qq` / `<leader>Qs` / `<leader>Ql` / `<leader>QS` / `<leader>Qd` | quit all / restore session / restore last session / select session / stop saving session (LazyVim's `<leader>q` group, moved to `Q`) |
+| `<leader>fP` | open the nearest project file (`package.json`, `build.gradle(.kts)`, `pom.xml`, `Cargo.toml`) in a float; `q`/`Esc` closes |
+| `<leader>gvo` / `<leader>gvh` / `<leader>gvH` | CodeDiff: changes / current file history / repo history (tree explorer with `+N -N` per file, compact view folding unchanged code; `q` closes, `]c`/`[c` hunks, `gc` toggles compact, `g?` help) |
+| `dho` / `dht` / `dha` / `dhb` | inside a CodeDiff conflict: keep ours / theirs / both / base (uppercase = whole file) |
+| `<leader>yf` | copy git-relative path + line (`path#L10`; in visual mode the range `path#L10-25`) |
+| `<leader>yp` | same as `<leader>yf` but absolute path |
+| `<leader>yc` (visual) | copy selection as a Markdown code block headed by `path#L10-25` |
+| `<leader>gB` | blame the whole buffer (gitsigns); inside the panel `s` shows the commit's changes, `d` diffs it in a tab, `<CR>` opens the menu |
+| `<leader>gd` | toggle diff overlay (mini.diff, `git diff` style: old lines above the new ones) |
+| `<leader>go` | open the file as it was in the commit that last touched the current line (new tab) |
 | `<leader>?` | which-key popup |
 | `zk` / `Zk` (n/x/o) | flash.jump / flash.treesitter (replaces native `s`/`S`) |
 | `<leader>n` | open Yazi (file manager) at the current file |
 | `<leader>cw` | open Yazi in nvim's cwd |
 | `<C-Up>` | toggle last Yazi session |
 | `<leader>mdn` / `<leader>mds` | Markdown preview start/stop |
-| `<leader>jk` | Telescope find_files (with hidden, excludes `.git`) |
+| `<leader>jk` | Telescope find_files (hidden files included, respects `.gitignore`) |
 | `<leader>fg` | Telescope live_grep |
 | `<leader>fd` | Telescope diagnostics |
 | `<leader>ds` | LSP document symbols |

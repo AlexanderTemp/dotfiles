@@ -58,6 +58,7 @@ dotfiles/
 ├── ideavim/     -> ~/.ideavimrc
 ├── environment/ -> ~/.config/environment.d
 ├── git/         -> ~/.gitconfig, ~/.git-hooks
+├── lazygit/     -> ~/.config/lazygit
 └── scripts/     -> ~/docker-ps-visual.sh, ~/.local/bin/*
 ```
 
@@ -84,7 +85,9 @@ The full list (with the reason for each package) lives in [`install/install-arch
 | [.NET SDK](https://dotnet.microsoft.com/) / [bun](https://bun.sh/) | manual — `$DOTNET_ROOT`/`$BUN_INSTALL` are already in `config.fish` for when they get installed |
 | [opencode](https://opencode.ai/) | coding agent, official installer in `~/.opencode/bin` (manual login: `opencode auth login`) |
 | [claudebar](https://github.com/mryll/claudebar) | Claude plan usage in waybar, built from source |
+| [luciole](https://aur.archlinux.org/packages/luciole-git) / [Brave](https://brave.com/) | Wayland file manager (alternative to yazi) and secondary browser (`Super+g`), from the AUR (`aur_install`) |
 | [matuwall](https://github.com/naurissteins/Matuwall) / [monique](https://github.com/ToRvaLDz/monique) | wallpaper carousel and display configurator, from the AUR (`aur_install`) |
+| [delta](https://github.com/dandavison/delta) | pager for `git diff`/`git log` and lazygit diffs; `.gitconfig` falls back to `less` when it is not installed |
 | coinwatch (`waybar/scripts/coinwatch.py`) | crypto prices in waybar, own script |
 | [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect) | vendored in `tmux/.tmux/plugins/`, not via TPM |
 
