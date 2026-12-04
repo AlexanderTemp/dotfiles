@@ -6,7 +6,8 @@
     "ponytail@ponytail": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true,
-    "roblox-skills@roblox-skills": true
+    "roblox-skills@roblox-skills": true,
+    "typescript-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {

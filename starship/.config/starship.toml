@@ -2,6 +2,7 @@
 right_format = "$status$cmd_duration$time"
 add_newline = true
 command_timeout = 2000
+scan_timeout = 200
 
 format = """
 $os\
