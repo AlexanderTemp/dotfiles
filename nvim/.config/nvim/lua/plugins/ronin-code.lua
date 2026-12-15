@@ -1,7 +1,6 @@
 return {
   {
     "AlexanderTemp/ronin-code.nvim",
-    dir = "~/Projects/ronin-code.nvim",
     opts = { dir = "~/Projects/algorithms-training" },
     cmd = "Ronin",
     keys = {
