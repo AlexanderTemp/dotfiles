@@ -167,6 +167,10 @@ LazyVim base. Leader: **`<Space>`**.
 | `<leader>fz` | Telescope zoxide list |
 | `<leader>fv` | Telescope help_tags |
 | `<leader>fp` | Telescope builtin picker list |
+| `<leader>oo` / `:Ronin` | ronin-code.nvim: home screen (new problem, my problems, guides, problems folder) |
+| `<leader>on` | ronin-code.nvim: pick a language, paste a Codeforces/LeetCode link (empty = blank file; Codeforces: copy the opened page and press Enter), open the solution with a terminal on the right |
+| `<leader>or` | ronin-code.nvim: save and run the test cases in that terminal (`ronin-run <file>` does the same by hand) |
+| `<leader>og` | ronin-code.nvim: floating syntax guide of the current language (type to filter, `Tab` enters it, `Ctrl-e` edits, `Esc` closes) |
 
 Note: `lua/custom/custom.lua` implements "cowboy mode" — it warns when `h j k l + - e w b` are spammed without a count prefix. `lua/plugins/example.lua` is disabled (`if true then return {} end`) and never loads.
 
