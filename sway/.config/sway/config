@@ -34,13 +34,13 @@ gaps inner 10
 default_border pixel 1
 default_floating_border pixel 1
 
-corner_radius 12
+corner_radius 8
 smart_corner_radius disable
 
 blur enable
 blur_passes 2
-blur_radius 5
-blur_brightness 0.6
+blur_radius 2
+blur_brightness 0.8
 blur_noise 0.02
 blur_saturation 1.1
 
@@ -69,7 +69,7 @@ layer_effects "swaync-control-center" {
 layer_effects "launcher" {
     blur enable;
     shadows enable;
-    corner_radius 12;
+    corner_radius 8;
 }
 layer_effects "rofi" {
     blur enable;

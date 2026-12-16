@@ -23,7 +23,7 @@ columns = 5
 carousel = true
 edge = "fade"
 spacing = 24
-radius = 16
+radius = 11
 shadow_width = 24
 ring_width = 3
 

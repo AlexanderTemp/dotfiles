@@ -2,7 +2,7 @@
     font: "FantasqueSansM Nerd Font Mono 14";
     bg: #0c0c0cb3;
     fg: #ffffffff;
-    accent: #{{colors.source_color.default.hex_stripped | saturate: 40.0, "hsl" | set_lightness: 64.0}}ff;
+    accent: #{{colors.source_color.default.hex_stripped | saturate: 40.0, "hsl" | set_lightness: 68.0}}ff;
     muted: #ffffff73;
     line: #ffffff17;
     selected: #ffffff1f;
@@ -17,7 +17,7 @@ window {
     background-color: @bg;
     border: 1px;
     border-color: #ffffff26;
-    border-radius: 12px;
+    border-radius: 8px;
 }
 
 mainbox {
@@ -65,7 +65,7 @@ listview {
 
 element {
     padding: 9px 12px;
-    border-radius: 8px;
+    border-radius: 5px;
 }
 
 element normal.normal,

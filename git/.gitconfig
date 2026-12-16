@@ -28,3 +28,6 @@
 [delta]
 	navigate = true
 	line-numbers = true
+	line-numbers-zero-style = "#a0a0a0"
+	line-numbers-minus-style = red
+	line-numbers-plus-style = green

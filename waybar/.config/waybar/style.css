@@ -18,7 +18,7 @@ window#waybar {
 tooltip {
   background-color: alpha(#0c0c0c, 0.7);
   border: 1px solid alpha(white, 0.15);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 tooltip label {
