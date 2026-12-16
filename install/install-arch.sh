@@ -154,6 +154,7 @@ fi
 pacman_install kitty
 mkdir -p "$HOME/.config"
 echo 'kitty.desktop' > "$HOME/.config/xdg-terminals.list"
+xdg-mime default firefox.desktop x-scheme-handler/{http,https,about,unknown} text/html application/xhtml+xml
 
 if [ ! -d "$HOME/.sdkman" ]; then
     log "Installing SDKMAN"
