@@ -4,3 +4,59 @@
 * {
   font-family: "FantasqueSansM Nerd Font Mono";
 }
+
+:root {
+  --notification-shadow: none;
+  --font-size-body: 15px;
+  --font-size-summary: 16px;
+}
+
+.control-center {
+  border: 1px solid var(--noti-border-color);
+  box-shadow: none;
+  padding: 8px;
+}
+
+.notification-row:focus,
+.notification-group:focus {
+  background: transparent;
+  outline: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  background: transparent;
+  padding: 12px 14px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: alpha(var(--text-color), 0.55);
+  font-weight: 400;
+}
+
+.control-center .control-center-list .notification-row .notification-background .notification {
+  background: alpha(var(--text-color), 0.07);
+  border: none;
+  box-shadow: none;
+}
+
+.control-center button,
+.floating-notifications button {
+  font-weight: 400;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-weight: 400;
+}
+
+.widget-title > label {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.widget-dnd label {
+  font-size: 14px;
+}
+
+.widget-dnd switch:checked {
+  background: var(--bg-selected);
+}

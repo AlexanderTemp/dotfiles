@@ -106,7 +106,7 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
     bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
 
-    bindsym $mod+o exec kitty --class wiremix -e wiremix
+    bindsym $mod+o exec kitty --class wiremix -e wiremix --tab output
 
     bindsym --locked XF86AudioPlay exec playerctl play-pause
     bindsym --locked XF86AudioPause exec playerctl play-pause
@@ -117,7 +117,7 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
-    bindsym Print exec mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | satty --filename - --copy-command wl-copy --early-exit --output-filename ~/Pictures/Screenshots/captura-%Y%m%d-%H%M%S.png
+    bindsym Print exec mkdir -p ~/Pictures/Screenshots && area=$(slurp) && grim -g "$area" - | satty --filename - --copy-command wl-copy --early-exit --output-filename ~/Pictures/Screenshots/captura-%Y%m%d-%H%M%S.png
     bindsym $mod+n exec swaync-client -t -sw
 
-    bindsym Shift+Print exec grim -g "$(slurp)" - | wl-copy -t image/png
+    bindsym Shift+Print exec area=$(slurp) && grim -g "$area" - | wl-copy -t image/png

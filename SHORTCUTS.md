@@ -15,7 +15,7 @@ Reference for every keybinding, alias and function configured in this dotfiles r
 | `Super+g` | browser (brave) |
 | `Super+c` | calculator (calc-menu) |
 | `Super+p` | clipboard history / paste history (cliphist) |
-| `Super+o` | audio mixer: sound output, volume, speakers / headphones (wiremix) |
+| `Super+o` | audio mixer: global sound output (`d`), volume, speakers / headphones (wiremix) |
 | `Super+Shift+q` / `Alt+F4` | close / kill window |
 | `Super+Shift+c` | reload sway config |
 | `Super+Escape` | power menu: shutdown, reboot, logout, suspend (wlogout) |
@@ -45,6 +45,8 @@ Reference for every keybinding, alias and function configured in this dotfiles r
 
 | Shortcut | Action |
 |---|---|
+| click on the song title | play / pause |
+| drag the volume slider | change volume |
 | click on the bell | open notification center (swaync) |
 | right click on the bell | toggle do not disturb |
 | click on the volume | mute / unmute |

@@ -6,6 +6,7 @@ fish/.config/fish/fish_history
 .run/
 
 tmux/.tmux/resurrect/
+tmux/.tmux/plugins/tmux-oasis/themes/dark/oasis_matugen.conf
 
 swaync/.config/swaync/colors.css
 matugen/.config/matugen/colors.css

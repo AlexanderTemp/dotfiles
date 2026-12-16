@@ -25,3 +25,13 @@ post_hook = "pkill -SIGUSR2 -x waybar"
 [templates.rofi]
 input_path = "~/.config/matugen/templates/rofi-calc.rasi"
 output_path = "~/.config/rofi/calc.rasi"
+
+[templates.kitty]
+input_path = "~/.config/matugen/templates/kitty.conf"
+output_path = "~/.config/kitty/current-theme.conf"
+post_hook = "pkill -USR1 -x kitty"
+
+[templates.tmux]
+input_path = "~/.config/matugen/templates/tmux-oasis.conf"
+output_path = "~/.tmux/plugins/tmux-oasis/themes/dark/oasis_matugen.conf"
+post_hook = "tmux source-file ~/.tmux.conf 2>/dev/null || true"

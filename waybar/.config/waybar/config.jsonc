@@ -6,36 +6,26 @@
   "reload_style_on_change": true,
   "layer": "top",
   "ipc": true,
-  "custom/separator": {
-    "format": ":",
-    "interval": "once",
-    "tooltip": false
-  },
   "modules-left": [
-    "group/personal",
+    "sway/workspaces",
+    "sway/mode",
     "custom/coinwatch"
   ],
   "modules-center": [
-    "sway/workspaces",
-    "sway/mode"
+    "clock",
+    "custom/notifications",
+    "mpris"
   ],
   "modules-right": [
     "custom/bcbrate",
-    "group/system",
-    "clock"
+    "group/stats",
+    "group/audio",
+    "group/system"
   ],
   "group/system": {
     "orientation": "horizontal",
     "modules": [
       "tray",
-      "custom/separator",
-      "custom/notifications",
-      "custom/separator",
-      "cpu",
-      "custom/separator",
-      "memory",
-      "custom/separator",
-      "pulseaudio",
       "battery"
     ]
   },
@@ -64,37 +54,48 @@
     "interval": 300,
     "signal": 13,
     "tooltip": true,
-    "on-click": "xdg-open https://claude.ai/settings/usage"
+    "on-click": "xdg-open https://claude.ai/settings/usage",
+    "format": "<span color='#c678dd'>󰚩</span> {}"
   },
-  "group/personal": {
+  "group/stats": {
     "orientation": "horizontal",
     "modules": [
+      "cpu",
+      "memory",
       "custom/claudebar"
     ]
   },
+  "group/audio": {
+    "orientation": "horizontal",
+    "modules": [
+      "pulseaudio",
+      "pulseaudio/slider"
+    ]
+  },
   "sway/workspaces": {
-    "disable-scroll": true
+    "disable-scroll": true,
+    "format": "{name}"
   },
   "tray": {
     "spacing": 10,
     "tooltip": false
   },
   "cpu": {
-    "format": "C {usage}%",
+    "format": "<span color='#e5c07b'></span> {usage}%",
     "interval": 2,
     "states": {
       "critical": 90
     }
   },
   "memory": {
-    "format": "M {percentage}%",
+    "format": "<span color='#56b6c2'></span> {percentage}%",
     "interval": 2,
     "states": {
       "critical": 80
     }
   },
   "battery": {
-    "format": ": B {capacity}%",
+    "format": "<span color='#e5c07b'></span> {capacity}%",
     "interval": 5,
     "states": {
       "warning": 20,
@@ -106,15 +107,16 @@
   "pulseaudio": {
     "scroll-step": 5,
     "max-volume": 150,
-    "format": "V {volume}%",
-    "format-muted": "V Muted",
+    "format": "",
+    "format-muted": "",
     "on-click": "pamixer -t",
-    "on-click-right": "kitty --class wiremix -e wiremix",
-    "tooltip": false
+    "on-click-right": "kitty --class wiremix -e wiremix --tab output",
+    "tooltip": true,
+    "tooltip-format": "{volume}%"
   },
   "clock": {
-    "format": "{:%a %d %b  %H:%M}",
-    "tooltip-format": "<span size='large'>{calendar}</span>",
+    "format": "<span color='#e06c75'></span> {:%a %d %b  %H:%M}",
+    "tooltip-format": "<span font_family='FantasqueSansM Nerd Font Mono' size='13pt' line_height='1.35'>{calendar}</span>",
     "calendar": {
       "mode": "month",
       "on-scroll": 1
@@ -138,6 +140,22 @@
     "return-type": "json",
     "interval": 86400,
     "signal": 9,
-    "tooltip": true
+    "tooltip": true,
+    "format": "<span color='#98c379'></span> {}"
+  },
+  "mpris": {
+    "format": "<span color='#98c379'>{status_icon}</span> {title}",
+    "status-icons": {
+      "playing": "",
+      "paused": "",
+      "stopped": ""
+    },
+    "title-len": 18,
+    "tooltip-format": "{artist} - {title}"
+  },
+  "pulseaudio/slider": {
+    "min": 0,
+    "max": 100,
+    "orientation": "horizontal"
   }
 }

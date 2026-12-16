@@ -76,6 +76,7 @@ if status is-interactive
     alias update='sudo cachyos-rate-mirrors && sudo pacman -Syu'
 
     if type -q eza
+        set -gx EZA_COLORS "di=34:ex=32:bu=33:uu=33:sn=32:sb=32:ur=33:uw=31:ux=32:ue=32"
         alias ls="eza --group-directories-first --icons --git"
         alias lf="eza --group-directories-first --icons --git"
         alias la="eza -lah --group-directories-first --icons --git"

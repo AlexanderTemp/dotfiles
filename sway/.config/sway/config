@@ -12,6 +12,7 @@ include ~/.config/sway/monitors.conf
 output * allow_tearing yes
 swaybg_command -
 output * max_render_time off
+output DVI-D-1 render_bit_depth 10
 
 exec swayidle -w \
 	timeout 3000 'gtklock -d' \
