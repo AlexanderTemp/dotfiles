@@ -48,6 +48,10 @@
   font-weight: 400;
 }
 
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: alpha(var(--text-color), 0.7);
+}
+
 .widget-title > label {
   font-size: 18px;
   font-weight: 400;

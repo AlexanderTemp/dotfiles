@@ -20,7 +20,6 @@ post_hook = "swaync-client -rs"
 [templates.waybar_calendar]
 input_path = "~/.config/matugen/templates/waybar-calendar.jsonc"
 output_path = "~/.config/waybar/calendar.jsonc"
-post_hook = "pkill -SIGUSR2 -x waybar"
 
 [templates.rofi]
 input_path = "~/.config/matugen/templates/rofi-calc.rasi"

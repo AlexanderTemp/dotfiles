@@ -2,11 +2,11 @@
   "clock": {
     "calendar": {
       "format": {
-        "months": "<span color='{{colors.primary.default.hex}}'><b>{}</b></span>",
+        "months": "<span color='{{colors.source_color.default.hex | saturate: 40.0, "hsl" | set_lightness: 64.0}}'><b>{}</b></span>",
         "weekdays": "<span color='#ffffff' fgalpha='50%'>{}</span>",
         "days": "<span color='#ffffff'>{}</span>",
         "weekends": "<span color='#ffffff' fgalpha='70%'>{}</span>",
-        "today": "<span background='{{colors.primary.default.hex}}' color='#000000'><b>{}</b></span>"
+        "today": "<span background='{{colors.source_color.default.hex | saturate: 40.0, "hsl" | set_lightness: 64.0}}' color='#000000'><b>{}</b></span>"
       }
     }
   }

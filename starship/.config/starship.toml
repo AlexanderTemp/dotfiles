@@ -380,8 +380,8 @@ disabled = false
 
 [character]
 disabled = false
-success_symbol = '[❯](fg:color_ok)'
-error_symbol = '[❯](fg:color_danger)'
+success_symbol = '[❯](fg:color_directory)'
+error_symbol = '[×](fg:color_danger)'
 vimcmd_symbol = '[❮](fg:color_vimcmd_ok)'
 vimcmd_replace_one_symbol = '[❮](fg:color_vimcmd_replace)'
 vimcmd_replace_symbol = '[❮](fg:color_vimcmd_replace)'

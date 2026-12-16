@@ -5,6 +5,7 @@ wallpaper="$1"
 
 mkdir -p "$HOME/.config/fuzzel" "$HOME/.config/rofi" "$HOME/.cache/wallpaper"
 matugen image "$wallpaper" --prefer saturation
+pkill -SIGUSR2 -x waybar
 swaymsg "$(paste -sd';' "$HOME/.config/sway/config.d/colors")" >/dev/null
 
 magick "$wallpaper" -resize 1920x1080^ -quality 92 -write "$HOME/.cache/wallpaper/current.jpg" \
