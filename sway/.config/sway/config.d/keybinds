@@ -15,9 +15,9 @@
 
     bindsym $mod+Shift+c reload
 
-    bindsym $mod+Escape exec wlogout -p layer-shell
+    bindsym $mod+Escape exec wlogout -p layer-shell -b 3 -L 420 -R 420 -T 210 -B 210
 
-    bindsym $mod+i exec gtklock
+    bindsym $mod+i exec LC_TIME=C.UTF-8 gtklock
 
     bindsym $mod+Shift+w exec 'pkill -x matuwall || { pkill -SIGUSR1 -x waybar; matuwall; pkill -SIGUSR1 -x waybar; }'
 

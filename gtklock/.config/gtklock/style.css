@@ -8,7 +8,7 @@
 
 window {
   background-image:
-    linear-gradient(to bottom, alpha(black, 0.35), alpha(black, 0) 45%, alpha(black, 0) 65%, alpha(black, 0.4)),
+    linear-gradient(alpha(#0c0c0c, 0.4), alpha(#0c0c0c, 0.4)),
     url("../../.cache/wallpaper/current.jpg");
   background-size: cover;
   background-position: center;
@@ -23,14 +23,14 @@ window {
 }
 
 #date-label {
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 400;
   color: alpha(white, 0.9);
 }
 
 #clock-label {
   font-size: 132px;
-  font-weight: 700;
+  font-weight: 400;
   margin-top: -10px;
 }
 
@@ -41,17 +41,16 @@ window {
 #input-field {
   min-width: 300px;
   padding: 12px 22px;
-  border-radius: 999px;
-  background-color: alpha(white, 0.16);
-  border: 1px solid alpha(white, 0.28);
+  border-radius: 8px;
+  background-color: alpha(#0c0c0c, 0.7);
+  border: 1px solid alpha(white, 0.15);
   font-size: 16px;
-  caret-color: white;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  caret-color: @primary;
+  transition: border-color 150ms ease-out;
 }
 
 #input-field:focus {
-  background-color: alpha(white, 0.22);
-  border-color: alpha(white, 0.5);
+  border-color: @primary;
 }
 
 #warning-label,
@@ -67,13 +66,16 @@ window {
 #unlock-button {
   margin-top: 14px;
   padding: 8px 22px;
-  border-radius: 999px;
+  border-radius: 8px;
   font-size: 14px;
-  color: alpha(white, 0.75);
-  transition: background-color 150ms ease, color 150ms ease;
+  background-color: @primary;
+  transition: background-color 150ms ease-out;
+}
+
+#unlock-button label {
+  color: #0c0c0c;
 }
 
 #unlock-button:hover {
-  background-color: alpha(white, 0.14);
-  color: white;
+  background-color: shade(@primary, 1.15);
 }

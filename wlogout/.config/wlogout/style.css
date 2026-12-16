@@ -1,29 +1,36 @@
+@import "../matugen/colors.css";
+
 window {
-	background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("../../.cache/wallpaper/blur.jpg");
+	background-image: linear-gradient(rgba(12, 12, 12, 0.55), rgba(12, 12, 12, 0.55)), url("../../.cache/wallpaper/blur.jpg");
 	background-size: cover;
 	background-position: center;
-	font-size: 16px;
-	font-family: FantasqueSansM Nerd Font Mono, Noto Sans, sans-serif;
-	font-weight: bold;
-	color: rgba(255, 255, 255, 0.9);
+	font-family: "FantasqueSansM Nerd Font Mono";
+	font-size: 18px;
+	font-weight: 400;
+	color: white;
 }
 
 button {
-	border: 1px solid rgba(255, 255, 255, 0.15);
-	border-radius: 16px;
+	border: 1px solid alpha(white, 0.15);
+	border-radius: 8px;
 	background-repeat: no-repeat;
-	background-position: center;
-	background-size: 15%;
-	background-color: rgba(255, 255, 255, 0.08);
-	margin: 10px;
-	color: rgba(255, 255, 255, 0.8);
-	transition: background-color 150ms ease, border-color 150ms ease;
+	background-position: center 42%;
+	background-size: 48px;
+	background-color: alpha(#0c0c0c, 0.7);
+	box-shadow: none;
+	text-shadow: none;
+	margin: 6px;
+	color: white;
+	transition: background-color 150ms ease-out, border-color 150ms ease-out;
 }
 
-button:active, button:focus, button:hover {
-	border-color: rgba(255, 255, 255, 0.45);
-	background-color: rgba(255, 255, 255, 0.16);
-	color: #ffffff;
+button:focus, button:hover {
+	border-color: @primary;
+	background-color: alpha(mix(#0c0c0c, @primary, 0.25), 0.9);
+}
+
+button:active {
+	background-color: alpha(mix(#0c0c0c, @primary, 0.4), 0.9);
 }
 
 #lock {

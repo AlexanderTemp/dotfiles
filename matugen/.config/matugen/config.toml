@@ -34,3 +34,7 @@ post_hook = "pkill -USR1 -x kitty"
 input_path = "~/.config/matugen/templates/tmux-oasis.conf"
 output_path = "~/.tmux/plugins/tmux-oasis/themes/dark/oasis_matugen.conf"
 post_hook = "tmux source-file ~/.tmux.conf 2>/dev/null || true"
+
+[templates.luciole]
+input_path = "~/.config/matugen/templates/luciole.toml"
+output_path = "~/.config/luciole/colors.toml"

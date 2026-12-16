@@ -3,7 +3,7 @@
 wallpaper="$1"
 [ -f "$wallpaper" ] || exit 1
 
-mkdir -p "$HOME/.config/fuzzel" "$HOME/.config/rofi" "$HOME/.cache/wallpaper"
+mkdir -p "$HOME/.config/fuzzel" "$HOME/.config/luciole" "$HOME/.config/rofi" "$HOME/.cache/wallpaper"
 matugen image "$wallpaper" --prefer saturation
 pkill -SIGUSR2 -x waybar
 swaymsg "$(paste -sd';' "$HOME/.config/sway/config.d/colors")" >/dev/null

@@ -1,6 +1,6 @@
 {
     "label" : "lock",
-    "action" : "gtklock",
+    "action" : "LC_TIME=C.UTF-8 gtklock",
     "text" : "Lock",
     "keybind" : "l"
 }
