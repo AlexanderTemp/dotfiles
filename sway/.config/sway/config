@@ -9,6 +9,9 @@ set $menu fuzzel
 set $browser firefox
 
 include ~/.config/sway/monitors.conf
+# JavaFX 15 places menus off-screen without _NET_WORKAREA (total monitor width, height)
+xwayland force
+exec xprop -root -f _NET_WORKAREA 32c -set _NET_WORKAREA "0, 0, 8427, 1080"
 output * allow_tearing yes
 swaybg_command -
 output * max_render_time off

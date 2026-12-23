@@ -16,3 +16,12 @@ fi
 id=$(swaymsg -t get_tree | jq -r '.. | select(.focused? == true and .pid != null) | .id')
 [ -n "$id" ] || exit 0
 swaymsg "[con_id=$id] mark --add max:$ws:$id, move container to workspace max-$id; workspace max-$id" >/dev/null
+
+# Wait until the window is closed or restored, then leave the workspace if it is still displayed empty.
+jq -n --argjson id "$id" --arg mark "max:$ws:$id" 'first(inputs | select(.container.id == $id and (.change == "close" or (.container.marks | index($mark) | not))))' < <(swaymsg -t subscribe -m '["window"]') >/dev/null
+workspaces=$(swaymsg -t get_workspaces)
+output=$(jq -r --arg name "max-$id" '.[] | select(.name == $name and .visible and .focus == []) | .output' <<<"$workspaces")
+[ -n "$output" ] || exit 0
+focused=$(jq -r '.[] | select(.focused) | .name' <<<"$workspaces")
+swaymsg "focus output \"$output\"; workspace \"$ws\"" >/dev/null
+[[ $focused == "max-$id" ]] || swaymsg "workspace \"$focused\"" >/dev/null
