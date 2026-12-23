@@ -53,7 +53,7 @@ Reference for every keybinding, alias and function configured in this dotfiles r
 | right click on the volume | audio mixer (wiremix) |
 | scroll over the clock | change calendar month |
 | right click on the clock | back to current month |
-| click on the crypto prices | open the coin on CoinGecko |
+| click on the crypto prices | search, add, hide or remove coins, or open their Binance chart |
 
 ## fzf in fish (`fish/.config/fish/config.fish`)
 

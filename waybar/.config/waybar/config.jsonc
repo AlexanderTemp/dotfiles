@@ -130,9 +130,9 @@
   "custom/coinwatch": {
     "exec": "~/.config/waybar/scripts/coinwatch.py",
     "return-type": "json",
-    "interval": 60,
+    "interval": 5,
     "tooltip": true,
-    "on-click": "~/.config/waybar/scripts/coinwatch_open.sh",
+    "on-click": "~/.config/waybar/scripts/coinwatch_menu.py",
     "signal": 8
   },
   "custom/bcbrate": {

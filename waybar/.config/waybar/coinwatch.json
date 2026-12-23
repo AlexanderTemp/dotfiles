@@ -1,0 +1,7 @@
+[
+  {"symbol": "BTCUSDT", "label": "BTC", "decimals": 2, "bar": true},
+  {"symbol": "ETHUSDT", "label": "ETH", "decimals": 2, "bar": false},
+  {"symbol": "XRPUSDT", "label": "XRP", "decimals": 4, "bar": true},
+  {"symbol": "BNBUSDT", "label": "BNB", "decimals": 4, "bar": false},
+  {"symbol": "SUIUSDT", "label": "SUI", "decimals": 4, "bar": true}
+]
